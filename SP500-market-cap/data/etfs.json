@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-22 05:13:02 UTC",
-  "totalMarketCap": 186887822,
+  "lastUpdated": "2026-12-23 04:29:30 UTC",
+  "totalMarketCap": 173319355,
   "companiesCount": 19,
   "data": [
     {
@@ -11,7 +11,7 @@
       "price": 677.99,
       "change24h": 0.19,
       "change7d": 6.03,
-      "marketCap": 43133977,
+      "marketCap": 37377062,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -20,7 +20,7 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 23.08,
+      "weight": 21.565,
       "rank": 1
     },
     {
@@ -31,7 +31,7 @@
       "price": 60.55,
       "change24h": 1.51,
       "change7d": 3.63,
-      "marketCap": 31335034,
+      "marketCap": 32998457,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -40,28 +40,8 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 16.767,
+      "weight": 19.039,
       "rank": 2
-    },
-    {
-      "ticker": "IWM",
-      "name": "iShares Russell 2000 ETF",
-      "sector": "ETF",
-      "subSector": "Hisse Senedi (Küçük Ölçek)",
-      "price": 267.59,
-      "change24h": 0.29,
-      "change7d": 2.06,
-      "marketCap": 23430347,
-      "pe": null,
-      "peg": null,
-      "revenue": null,
-      "netIncome": null,
-      "fcf": null,
-      "revenueGrowth": null,
-      "netIncomeGrowth": null,
-      "fcfGrowth": null,
-      "weight": 12.537,
-      "rank": 3
     },
     {
       "ticker": "FXI",
@@ -71,7 +51,7 @@
       "price": 30.89,
       "change24h": 0.95,
       "change7d": 0.05,
-      "marketCap": 22455938,
+      "marketCap": 21145815,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -80,8 +60,8 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 12.016,
-      "rank": 4
+      "weight": 12.2,
+      "rank": 3
     },
     {
       "ticker": "EWZ",
@@ -91,7 +71,7 @@
       "price": 30.13,
       "change24h": 1.52,
       "change7d": 2.98,
-      "marketCap": 19725858,
+      "marketCap": 16685673,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -100,18 +80,18 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 10.555,
-      "rank": 5
+      "weight": 9.627,
+      "rank": 4
     },
     {
-      "ticker": "VOO",
-      "name": "Vanguard S&P 500 ETF",
+      "ticker": "IWM",
+      "name": "iShares Russell 2000 ETF",
       "sector": "ETF",
-      "subSector": "Hisse Senedi (Geniş)",
-      "price": 672.5,
-      "change24h": 0.57,
-      "change7d": 4.03,
-      "marketCap": 14343697,
+      "subSector": "Hisse Senedi (Küçük Ölçek)",
+      "price": 267.59,
+      "change24h": 0.29,
+      "change7d": 2.06,
+      "marketCap": 15745270,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -120,8 +100,8 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 7.675,
-      "rank": 6
+      "weight": 9.085,
+      "rank": 5
     },
     {
       "ticker": "EWY",
@@ -131,7 +111,7 @@
       "price": 127.41,
       "change24h": 1.62,
       "change7d": 1.14,
-      "marketCap": 9431769,
+      "marketCap": 14436720,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -140,7 +120,27 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 5.047,
+      "weight": 8.33,
+      "rank": 6
+    },
+    {
+      "ticker": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "sector": "ETF",
+      "subSector": "Hisse Senedi (Geniş)",
+      "price": 672.5,
+      "change24h": 0.57,
+      "change7d": 4.03,
+      "marketCap": 11399634,
+      "pe": null,
+      "peg": null,
+      "revenue": null,
+      "netIncome": null,
+      "fcf": null,
+      "revenueGrowth": null,
+      "netIncomeGrowth": null,
+      "fcfGrowth": null,
+      "weight": 6.577,
       "rank": 7
     },
     {
@@ -151,7 +151,7 @@
       "price": 79.14,
       "change24h": 0.71,
       "change7d": 5.85,
-      "marketCap": 5898515,
+      "marketCap": 6901149,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -160,7 +160,7 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 3.156,
+      "weight": 3.982,
       "rank": 8
     },
     {
@@ -171,7 +171,7 @@
       "price": 52.64,
       "change24h": -0.53,
       "change7d": -1.26,
-      "marketCap": 5211354,
+      "marketCap": 5384159,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -180,7 +180,7 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 2.788,
+      "weight": 3.106,
       "rank": 9
     },
     {
@@ -191,7 +191,7 @@
       "price": 89.44,
       "change24h": 0.91,
       "change7d": 2.95,
-      "marketCap": 2719742,
+      "marketCap": 3002674,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -200,7 +200,7 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 1.455,
+      "weight": 1.732,
       "rank": 10
     },
     {
@@ -211,7 +211,7 @@
       "price": 77.5,
       "change24h": 1.04,
       "change7d": 11.85,
-      "marketCap": 2639943,
+      "marketCap": 2305263,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -220,7 +220,7 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 1.413,
+      "weight": 1.33,
       "rank": 11
     },
     {
@@ -231,7 +231,7 @@
       "price": 46.76,
       "change24h": 0.75,
       "change7d": -0.08,
-      "marketCap": 2012047,
+      "marketCap": 2195960,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -240,28 +240,8 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 1.077,
+      "weight": 1.267,
       "rank": 12
-    },
-    {
-      "ticker": "EWU",
-      "name": "iShares MSCI United Kingdom ETF",
-      "sector": "ETF",
-      "subSector": "Ülke (İngiltere)",
-      "price": 45.32,
-      "change24h": 0.94,
-      "change7d": -1.01,
-      "marketCap": 1158066,
-      "pe": null,
-      "peg": null,
-      "revenue": null,
-      "netIncome": null,
-      "fcf": null,
-      "revenueGrowth": null,
-      "netIncomeGrowth": null,
-      "fcfGrowth": null,
-      "weight": 0.62,
-      "rank": 13
     },
     {
       "ticker": "EPI",
@@ -271,7 +251,7 @@
       "price": 43.7,
       "change24h": -0.64,
       "change7d": -1.64,
-      "marketCap": 1021881,
+      "marketCap": 1008526,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -280,8 +260,8 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 0.547,
-      "rank": 14
+      "weight": 0.582,
+      "rank": 13
     },
     {
       "ticker": "EWW",
@@ -291,7 +271,7 @@
       "price": 69.59,
       "change24h": 1.03,
       "change7d": 0.74,
-      "marketCap": 940078,
+      "marketCap": 799769,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -300,18 +280,18 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 0.503,
-      "rank": 15
+      "weight": 0.461,
+      "rank": 14
     },
     {
-      "ticker": "EWG",
-      "name": "iShares MSCI Germany ETF",
+      "ticker": "EWU",
+      "name": "iShares MSCI United Kingdom ETF",
       "sector": "ETF",
-      "subSector": "Ülke (Almanya)",
-      "price": 39.96,
-      "change24h": 1.52,
-      "change7d": 1.4,
-      "marketCap": 547548,
+      "subSector": "Ülke (İngiltere)",
+      "price": 45.32,
+      "change24h": 0.94,
+      "change7d": -1.01,
+      "marketCap": 596384,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -320,8 +300,8 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 0.293,
-      "rank": 16
+      "weight": 0.344,
+      "rank": 15
     },
     {
       "ticker": "KSA",
@@ -331,7 +311,7 @@
       "price": 33.97,
       "change24h": -0.47,
       "change7d": -1.86,
-      "marketCap": 546112,
+      "marketCap": 486803,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -340,7 +320,27 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 0.292,
+      "weight": 0.281,
+      "rank": 16
+    },
+    {
+      "ticker": "EWG",
+      "name": "iShares MSCI Germany ETF",
+      "sector": "ETF",
+      "subSector": "Ülke (Almanya)",
+      "price": 39.96,
+      "change24h": 1.52,
+      "change7d": 1.4,
+      "marketCap": 482568,
+      "pe": null,
+      "peg": null,
+      "revenue": null,
+      "netIncome": null,
+      "fcf": null,
+      "revenueGrowth": null,
+      "netIncomeGrowth": null,
+      "fcfGrowth": null,
+      "weight": 0.278,
       "rank": 17
     },
     {
@@ -351,7 +351,7 @@
       "price": 283.93,
       "change24h": -0.42,
       "change7d": 7.96,
-      "marketCap": 238565,
+      "marketCap": 312883,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -360,7 +360,7 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 0.128,
+      "weight": 0.181,
       "rank": 18
     },
     {
@@ -371,7 +371,7 @@
       "price": 27.97,
       "change24h": 0.32,
       "change7d": 2.45,
-      "marketCap": 97351,
+      "marketCap": 54586,
       "pe": null,
       "peg": null,
       "revenue": null,
@@ -380,7 +380,7 @@
       "revenueGrowth": null,
       "netIncomeGrowth": null,
       "fcfGrowth": null,
-      "weight": 0.052,
+      "weight": 0.031,
       "rank": 19
     }
   ]
