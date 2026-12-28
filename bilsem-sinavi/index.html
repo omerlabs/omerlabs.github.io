@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BİLSEM Sınavı (1. Aşama) — Android Tablet APK | ÖMER LABS</title>
+  <meta name="description" content="1, 2 ve 3. sınıf seviyesinde 50 soruluk, 12 kategorili, okuma yazma gerektirmeyen, reklamsız ve tamamen çevrimdışı BİLSEM 1. Aşama Android tablet uygulaması.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <style>
+    :root {
+      --bg: #070a12;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-strong: rgba(20, 31, 56, 0.92);
+      --border: rgba(186, 230, 253, 0.14);
+      --accent: #10b981;
+      --accent-soft: #6ee7b7;
+      --accent-bg: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --amber: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 55%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 10, 18, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 24, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .back-link:hover { transform: translateX(-2px); border-color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-pill:hover { color: #fff; border-color: rgba(186, 230, 253, 0.35); }
+    .wrap { max-width: 1120px; margin: auto; padding: 36px 20px 64px; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(18px);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      letter-spacing: 0.02em;
+    }
+    .badge.blue { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.28); }
+    .badge.amber { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #d1fae5 60%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead { font-size: 17px; color: #cbd5e1; margin-bottom: 24px; max-width: 58ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #032117;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.32);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(16, 185, 129, 0.45); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: rgba(30, 41, 59, 0.8);
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .meta-line { font-size: 13px; color: var(--muted); }
+    .hero-shot {
+      background: rgba(7, 10, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      cursor: zoom-in;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .hero-shot:hover { transform: translateY(-3px); border-color: rgba(16, 185, 129, 0.45); }
+    .hero-shot img { width: 100%; height: auto; border-radius: 12px; display: block; }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 26px 0 42px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 26px; font-weight: 800; color: var(--accent-soft); }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    section { margin-bottom: 46px; }
+    h2 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .sec-sub { color: var(--muted); margin-bottom: 20px; font-size: 15px; }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #f8fafc; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--accent);
+    }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .shot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      cursor: zoom-in;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .shot:hover { transform: translateY(-2px); border-color: rgba(16, 185, 129, 0.45); }
+    .shot img { width: 100%; height: auto; border-radius: 11px; display: block; }
+    .shot figcaption { padding: 10px 4px 2px; font-size: 13px; color: var(--muted); }
+
+    /* Install & Tech */
+    .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .step::before {
+      counter-increment: s;
+      content: counter(s);
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent-soft);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .step h3 { font-size: 16px; margin-bottom: 6px; }
+    .step p { font-size: 14px; color: var(--muted); }
+    .tech-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      font-size: 13px;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 20px;
+    }
+    .tech-box strong { color: #e2e8f0; }
+    .hash {
+      grid-column: 1 / -1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      word-break: break-all;
+      color: #7dd3fc;
+      padding-top: 6px;
+      border-top: 1px solid rgba(186, 230, 253, 0.1);
+    }
+
+    /* Cross promo */
+    .companion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 22px;
+      padding: 26px 28px;
+    }
+    .companion h3 { font-size: 20px; margin-bottom: 4px; }
+    .companion p { color: #cbd5e1; font-size: 14px; }
+    .companion a {
+      text-decoration: none;
+      background: #6366f1;
+      color: #fff;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 12px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .companion a:hover { background: #4f46e5; transform: translateY(-1px); }
+
+    /* Lightbox */
+    dialog#lightbox {
+      margin: auto;
+      background: transparent;
+      border: none;
+      padding: 16px;
+      max-width: min(94vw, 1140px);
+    }
+    dialog#lightbox::backdrop { background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(6px); }
+    dialog#lightbox img { width: 100%; height: auto; border-radius: 16px; display: block; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7); }
+    .lb-close {
+      margin-top: 12px;
+      display: block;
+      margin-inline: auto;
+      background: rgba(30, 41, 59, 0.92);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer { text-align: center; color: var(--dim); font-size: 13px; padding-top: 24px; border-top: 1px solid rgba(186, 230, 253, 0.08); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 26px 20px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .steps { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="back-link" href="../">← ÖMER LABS</a>
+      <nav class="nav-actions" aria-label="Sayfa bağlantıları">
+        <a class="nav-pill" href="#ozellikler">Özellikler</a>
+        <a class="nav-pill" href="#kategoriler">12 Kategori</a>
+        <a class="nav-pill" href="#kurulum">Kurulum</a>
+        <a class="nav-pill" href="../zeka-cimcimi/">2. Aşama: ZEKA CİMCİMİ →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="app-title">
+      <div>
+        <div class="badges">
+          <span class="badge">BİLSEM 1. Aşama</span>
+          <span class="badge blue">Android Tablet APK</span>
+          <span class="badge amber">1–3. Sınıf · İnternetsiz</span>
+        </div>
+        <h1 id="app-title">BİLSEM Sınavı</h1>
+        <p class="lead">
+          1, 2 ve 3. sınıf düzeyinde gerçek BİLSEM genel yetenek sınavını simüle eden; okuma yazma gerektirmeyen, reklamsız, tamamen çevrimdışı ve görsel çözüm açıklamalı 50 soruluk tablet uygulaması.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="bilsem-sinavi.apk" download="bilsem-sinavi.apk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            APK İndir (13 MB)
+          </a>
+          <a class="btn-secondary" href="#ekranlar">Ekran Görüntüleri</a>
+        </div>
+        <div class="meta-line">Sürüm 1.0 · Android 7.0+ (API 24–36) · İnternet izni ve reklam içermez</div>
+      </div>
+      <div class="hero-shot" role="button" tabindex="0" data-full="screenshots/home.webp" aria-label="Ana ekran görüntüsünü büyüt">
+        <img src="screenshots/home.webp" alt="BİLSEM Sınavı ana ekranı: 50 soru, 30/45/60 sn ve 12 kategori" width="1080" height="675">
+      </div>
+    </section>
+
+    <div class="stats" aria-label="Uygulama özeti">
+      <div class="stat"><strong>50 Soru</strong><span>Her denemede tam sınav</span></div>
+      <div class="stat"><strong>12 Kategori</strong><span>Görsel zekâ &amp; hafıza</span></div>
+      <div class="stat"><strong>30 / 45 / 60 sn</strong><span>Kolay / Orta / Zor süre</span></div>
+      <div class="stat"><strong>%100 Çevrimdışı</strong><span>Reklam ve abonelik yok</span></div>
+    </div>
+
+    <section id="ozellikler">
+      <h2>Öne Çıkan Özellikler</h2>
+      <p class="sec-sub">İlkokul öğrencileri için dikkat dağıtmayan, gerçek sınav düzenine uygun tasarım.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Okuma Yazma Gerektirmez</h3>
+          <p>Soru alanı ve 4 seçenek tamamen görseldir; yalnızca küçük A / B / C / D rozetleri yer alır.</p>
+        </article>
+        <article class="card">
+          <h3>Gerçek Sınav Süre Akışı</h3>
+          <p>Kolay 30, Orta 45, Zor 60 saniye. Son 10 saniyede yanıp sönen kum saati ve isteğe bağlı hafif tik sesi devreye girer.</p>
+        </article>
+        <article class="card">
+          <h3>Otomatik Geçiş &amp; Değiştirme</h3>
+          <p>Süre dolmadan şık değiştirilebilir ve <strong>İleri</strong> ile geçilebilir. Süre biterse işaretlenmemiş soru boş sayılır.</p>
+        </article>
+        <article class="card">
+          <h3>Tıklanabilir Kategori Karnesi</h3>
+          <p>Sınav sonunda Doğru, Yanlış ve Boş sayılarıyla birlikte her kategori kartına dokunarak sadece o kategorideki sorular incelenebilir.</p>
+        </article>
+        <article class="card">
+          <h3>Görsel Çözüm Anlatımı</h3>
+          <p>Yanlış ve boş bırakılan sorularda adım adım görsel çözüm açıklamaları ve üstten görünümde net kırmızı <strong>ÖN</strong> yön çizgisi bulunur.</p>
+        </article>
+        <article class="card">
+          <h3>Sınırsız Üretim &amp; Sınav Geçmişi</h3>
+          <p>Her sınav matematiksel olarak doğrulanmış yeni sorularla oluşur (çift doğru kontrolü dâhil) ve son 100 sınav cihazda saklanır.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="kategoriler">
+      <h2>12 Soru Kategorisi</h2>
+      <p class="sec-sub">Karma modda 1, 2 ve 3. sınıf düzeyinden eşit dağılım (17 / 17 / 16 soru) ya da tek sınıf seçimi yapılabilir.</p>
+      <div class="grid-4">
+        <div class="cat-card"><span class="cat-dot"></span>Kâğıt Katlama</div>
+        <div class="cat-card"><span class="cat-dot"></span>Simetri</div>
+        <div class="cat-card"><span class="cat-dot"></span>Örüntü</div>
+        <div class="cat-card"><span class="cat-dot"></span>İlişki Kurma</div>
+        <div class="cat-card"><span class="cat-dot"></span>Kuş Bakışı (ÖN çizgili)</div>
+        <div class="cat-card"><span class="cat-dot"></span>Matris</div>
+        <div class="cat-card"><span class="cat-dot"></span>Gölge</div>
+        <div class="cat-card"><span class="cat-dot"></span>Parça – Bütün</div>
+        <div class="cat-card"><span class="cat-dot"></span>Benzeşim</div>
+        <div class="cat-card"><span class="cat-dot"></span>Mantık (Terazi, Küp, Şifre, Sudoku, Dişli)</div>
+        <div class="cat-card"><span class="cat-dot"></span>Benzerlik – Farklılık</div>
+        <div class="cat-card"><span class="cat-dot"></span>Görsel Hafıza (6–8 sn göster–gizle)</div>
+      </div>
+    </section>
+
+    <section id="ekranlar">
+      <h2>Tabletten Ekran Görüntüleri</h2>
+      <p class="sec-sub">Büyütmek için herhangi bir görsele dokunun.</p>
+      <div class="gallery">
+        <figure class="shot" role="button" tabindex="0" data-full="screenshots/question.webp">
+          <img src="screenshots/question.webp" loading="lazy" alt="Görsel matris sorusu ekranı" width="1080" height="675">
+          <figcaption>Yazısız 4 şıklı görsel soru ekranı ve üstte dairesel sayaç</figcaption>
+        </figure>
+        <figure class="shot" role="button" tabindex="0" data-full="screenshots/topdown.webp">
+          <img src="screenshots/topdown.webp" loading="lazy" alt="Kuş bakışı küp sorusu ve görsel çözümü" width="1080" height="675">
+          <figcaption>Kuş bakışı küplerde kırmızı ÖN yön çizgisi ve adım adım görsel çözüm</figcaption>
+        </figure>
+        <figure class="shot" role="button" tabindex="0" data-full="screenshots/result.webp">
+          <img src="screenshots/result.webp" loading="lazy" alt="Sınav sonu karnesi ve kategori başarıları" width="1080" height="675">
+          <figcaption>Sınav sonu karnesi: tıklanabilir kategoriler ve yanlış/boş inceleme bağlantısı</figcaption>
+        </figure>
+        <figure class="shot" role="button" tabindex="0" data-full="screenshots/home.webp">
+          <img src="screenshots/home.webp" loading="lazy" alt="BİLSEM Sınavı ana ekran" width="1080" height="675">
+          <figcaption>Tek dokunuşla başlatılan yalın ana ekran ve sınıf ayarı</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="kurulum">
+      <h2>Android Tablete Kurulum</h2>
+      <p class="sec-sub">Google Play dışından doğrudan APK ile 1 dakikada kurulur.</p>
+      <div class="steps">
+        <article class="step">
+          <h3>APK Dosyasını İndirin</h3>
+          <p>Tablet tarayıcınızdan yukarıdaki <strong>APK İndir</strong> düğmesine dokunarak <code>bilsem-sinavi.apk</code> dosyasını indirin.</p>
+        </article>
+        <article class="step">
+          <h3>Kurulum İznini Onaylayın</h3>
+          <p>İndirilen dosyayı açın. Android “Bilinmeyen uygulamaları yükle” izni isterse tarayıcınız için bir kez izin verin.</p>
+        </article>
+        <article class="step">
+          <h3>İnternetsiz Kullanın</h3>
+          <p>Kurulum bittiğinde uygulama yatay tablet ekranına tam oturur ve tamamen çevrimdışı, reklamsız çalışır.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="Teknik bilgiler">
+      <div class="tech-box">
+        <div><strong>Paket Adı:</strong> <code>tr.bilsem.sinavi</code></div>
+        <div><strong>Sürüm:</strong> 1.0 (versionCode 1)</div>
+        <div><strong>Boyut:</strong> 13 MB</div>
+        <div><strong>Uyumluluk:</strong> Android 7.0 – 16 (API 24–36)</div>
+        <div><strong>İzinler:</strong> İnternet izni yok (%100 çevrimdışı)</div>
+        <div><strong>Yönlendirme:</strong> Yatay tablet modu</div>
+        <div class="hash"><strong>SHA-256:</strong> c8da3c0bf459233efd5e1cc058999c112b19b86b8a8798d77e5877fa576f9e15</div>
+      </div>
+    </section>
+
+    <section class="companion">
+      <div>
+        <h3>2. Aşamaya da Hazırlanın: ZEKA CİMCİMİ</h3>
+        <p>TÜZÖ / CHC tabanlı 7 bilişsel alan, 23 adaptif oyun, Türkçe sesli yönerge ve 50 soruluk tekrarsız atölye.</p>
+      </div>
+      <a href="../zeka-cimcimi/">ZEKA CİMCİMİ Sayfasına Git →</a>
+    </section>
+
+    <footer>
+      <p style="margin-top:28px">© 2026 ÖMER LABS · Eğitim amaçlı bağımsız hazırlık uygulaması</p>
+    </footer>
+  </main>
+
+  <dialog id="lightbox" aria-label="Büyütülmüş ekran görüntüsü">
+    <img id="lb-img" src="" alt="">
+    <button type="button" class="lb-close" id="lb-close">Kapat</button>
+  </dialog>
+
+  <script>
+    const dlg = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbClose = document.getElementById("lb-close");
+    function openShot(el) {
+      const img = el.querySelector("img");
+      lbImg.src = el.dataset.full;
+      lbImg.alt = img ? img.alt : "";
+      dlg.showModal();
+    }
+    document.querySelectorAll("[data-full]").forEach((el) => {
+      el.addEventListener("click", () => openShot(el));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openShot(el); }
+      });
+    });
+    lbClose.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  </script>
+</body>
+</html>
