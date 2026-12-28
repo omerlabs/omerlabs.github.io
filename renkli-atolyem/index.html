@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renkli Atölyem — Boyama &amp; Çizim Atölyesi (Android APK) | ÖMER LABS</title>
+  <meta name="description" content="30 vektör boyama sayfası, taşmayan akıllı boyama, gökkuşağı/sim/neon sihirli fırçalar, mandala simetri modu, 30 çıkartma, fotoğraf boyama ve sıfır reklam ile Renkli Atölyem Android tablet APK.">
+  <meta property="og:title" content="Renkli Atölyem — Boyama &amp; Çizim Atölyesi (Android APK)">
+  <meta property="og:description" content="7 yaş için özel tasarlanmış, %100 çevrimdışı ve reklamsız boyama kitabı, serbest çizim, neon mandala ve çıkartma stüdyosu.">
+  <meta property="og:image" content="screenshots/neon-mandala.webp">
+  <meta name="theme-color" content="#FFF8EE">
+  <link rel="icon" type="image/webp" href="screenshots/app-icon.webp">
+  <link rel="apple-touch-icon" href="screenshots/app-icon.webp">
+  <style>
+    :root {
+      --bg: #FFF8EE;
+      --surface: #FFFDF9;
+      --surface-warm: #FFF1DE;
+      --border: #ECD9C2;
+      --ink: #4A3B32;
+      --muted: #7A6557;
+      --pink: #FF5C93;
+      --pink-deep: #E03F79;
+      --pink-soft: #FFE5EE;
+      --peach: #FF9B71;
+      --peach-soft: #FFEAE0;
+      --honey: #FFC947;
+      --honey-soft: #FFF4D1;
+      --mint: #2FB584;
+      --mint-soft: #E0F8EE;
+      --sky: #4CA9F5;
+      --sky-soft: #E2F2FF;
+      --lavender: #8C66F5;
+      --lavender-soft: #EFE9FF;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --shadow-sm: 0 6px 18px rgba(74, 59, 50, 0.08);
+      --shadow-md: 0 18px 42px rgba(74, 59, 50, 0.12);
+      --shadow-lg: 0 28px 70px rgba(74, 59, 50, 0.18);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: light; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(255, 229, 238, 0.95) 0%, transparent 32%),
+        radial-gradient(circle at 92% 14%, rgba(226, 242, 255, 0.92) 0%, transparent 34%),
+        radial-gradient(circle at 88% 82%, rgba(224, 248, 238, 0.85) 0%, transparent 32%),
+        radial-gradient(circle at 12% 86%, rgba(255, 244, 209, 0.90) 0%, transparent 32%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100dvh;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    /* Sticky navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 248, 238, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1.5px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .back-link:hover { transform: translateX(-2px); border-color: var(--pink); }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-pill:hover { color: var(--ink); background: var(--surface-warm); }
+    .nav-pill.primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+      box-shadow: 0 6px 16px rgba(224, 63, 121, 0.25);
+    }
+    .nav-pill.primary:hover { color: #fff; transform: translateY(-1px); }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      padding: clamp(32px, 5vw, 60px) 0 clamp(24px, 4vw, 44px);
+      text-align: center;
+    }
+    .hero-icon {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      border: 3px solid #fff;
+      box-shadow: var(--shadow-md);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      background: var(--pink-soft);
+      border: 1.5px solid rgba(255, 92, 147, 0.3);
+      padding: 6px 15px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .hero-lead {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      font-size: clamp(1rem, 0.94rem + 0.35vw, 1.15rem);
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #FF70A1 0%, var(--pink-deep) 100%);
+      box-shadow: 0 12px 28px rgba(224, 63, 121, 0.32);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(224, 63, 121, 0.40);
+    }
+    .btn-secondary {
+      color: var(--ink);
+      background: var(--surface);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); border-color: var(--pink); }
+
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: clamp(26px, 4vw, 42px);
+    }
+    .trust-chip {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(74, 59, 50, 0.05);
+    }
+
+    /* Tablet bezel frame */
+    .tablet-frame {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #4f4139 0%, #2c231f 55%, #3d312b 100%);
+      box-shadow: var(--shadow-lg), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+    .tablet-screen {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 18px;
+      background: #FFF8EE;
+    }
+
+    /* Section headings */
+    section { padding: clamp(36px, 5vw, 64px) 0; }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem);
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .feature-card:hover { transform: translateY(-3px); border-color: var(--pink); }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(74, 59, 50, 0.08);
+    }
+    .bg-peach { background: var(--peach-soft); }
+    .bg-lavender { background: var(--lavender-soft); }
+    .bg-sky { background: var(--sky-soft); }
+    .bg-mint { background: var(--mint-soft); }
+    .bg-pink { background: var(--pink-soft); }
+    .bg-honey { background: var(--honey-soft); }
+    .feature-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .feature-card p { font-size: 0.93rem; color: var(--muted); }
+
+    /* Screenshots gallery */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink);
+      box-shadow: var(--shadow-md);
+    }
+    .shot-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: left;
+    }
+    .shot-trigger img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .shot-meta { padding: 14px 16px; }
+    .shot-meta strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .shot-meta span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Coloring themes strip */
+    .themes-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .theme-pill {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(74, 59, 50, 0.14);
+    }
+
+    /* Install steps + info */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--pink);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 1.02rem; font-weight: 800; margin-bottom: 4px; }
+    .step-card p { font-size: 0.9rem; color: var(--muted); }
+
+    .spec-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .spec-item span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .spec-item strong { font-size: 1rem; font-weight: 800; color: var(--ink); }
+
+    /* Final CTA */
+    .cta-box {
+      text-align: center;
+      background: linear-gradient(135deg, var(--pink-soft) 0%, var(--lavender-soft) 52%, var(--sky-soft) 100%);
+      border: 2px solid rgba(255, 92, 147, 0.25);
+      border-radius: 32px;
+      padding: clamp(30px, 5vw, 48px) 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .cta-box h2 { margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); max-width: 560px; margin: 0 auto 22px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 24px 16px 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+    footer a { text-decoration: none; font-weight: 700; color: var(--pink-deep); }
+
+    /* Native modal lightbox dialog */
+    dialog#lightbox {
+      max-width: min(94vw, 1120px);
+      width: fit-content;
+      margin: auto;
+      padding: 14px;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.45);
+      color: var(--ink);
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(34, 24, 18, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .lightbox-top h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: 0;
+      line-height: 1.3;
+    }
+    .lightbox-close {
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      border: 1.5px solid rgba(255, 92, 147, 0.3);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+    .lightbox-close:hover { background: var(--pink); color: #fff; }
+    #lightbox-img {
+      max-height: 76dvh;
+      width: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    #lightbox-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner { justify-content: center; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="back-link" href="../">← ÖMER LABS</a>
+      <nav class="nav-links" aria-label="Sayfa bağlantıları">
+        <a class="nav-pill" href="#ozellikler">Özellikler</a>
+        <a class="nav-pill" href="#ekran-goruntuleri">Ekran Görüntüleri</a>
+        <a class="nav-pill" href="#kurulum">Kurulum</a>
+        <a class="nav-pill primary" href="renkli-atolyem.apk" download="renkli-atolyem.apk">APK İndir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-icon" src="screenshots/app-icon.webp" alt="Renkli Atölyem uygulama ikonu" width="88" height="88">
+      <div class="eyebrow">Android Tablet İçin • Çevrimdışı Sanat Stüdyosu</div>
+      <h1>Renkli Atölyem</h1>
+      <p class="hero-lead">
+        7 yaşındaki çocuklar için özel olarak tasarlanmış; 30 vektör boyama sayfası, taşmayan akıllı boyama,
+        gökkuşağı/sim/neon sihirli fırçalar, mandala simetri modu ve 30 çıkartma içeren reklamsız çizim ve boyama uygulaması.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="renkli-atolyem.apk" download="renkli-atolyem.apk">
+          ⬇ APK İndir — v1.0.0 (27 MB)
+        </a>
+        <a class="btn btn-secondary" href="#ekran-goruntuleri">
+          Ekran Görüntülerini Gör
+        </a>
+      </div>
+
+      <div class="trust-strip" aria-label="Öne çıkan güvenceler">
+        <span class="trust-chip">🛡️ %100 Çevrimdışı</span>
+        <span class="trust-chip">🚫 Sıfır Reklam &amp; Hesap</span>
+        <span class="trust-chip">🎨 30 Boyama Sayfası</span>
+        <span class="trust-chip">✨ 30 Vektör Çıkartma</span>
+        <span class="trust-chip">🖊️ Parmak + Aktif Kalem</span>
+        <span class="trust-chip">📱 Android 12+ Tablet</span>
+      </div>
+
+      <div class="tablet-frame">
+        <img
+          class="tablet-screen"
+          src="screenshots/neon-mandala.webp"
+          alt="Renkli Atölyem uygulamasında gece kâğıdı üzerinde çizilmiş 6x neon mandala ekran görüntüsü"
+          width="1280"
+          height="800"
+          fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="ozellikler">
+      <div class="section-head">
+        <div class="section-kicker">Neler Var?</div>
+        <h2>Küçük sanatçılar için hepsi bir arada atölye</h2>
+        <p>Kilitli içerik yok, ebeveyn kilidi yok, reklam yok — tüm araçlar ve boyama sayfaları ilk açılıştan itibaren açık.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon bg-lavender">📖</div>
+          <h3>30 Vektör Boyama Sayfası</h3>
+          <p>Her yakınlaştırmada net kalan vektör çizimler: Kedi, unicorn, deniz kızı, peri şatosu, roket, dinozor, doğum günü pastası ve daha fazlası.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon bg-mint">🎯</div>
+          <h3>Taşmasın Akıllı Boyama</h3>
+          <p>Boyama sayfalarında tek dokunuşla açılan koruma sayesinde kova dolgu, pastel ve sim fırçaları çizgi dışına hiç taşmaz.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon bg-pink">✨</div>
+          <h3>Sihirli Fırçalar &amp; Neon Tüp</h3>
+          <p>Kurşun kalem, pastel, keçeli ve sulu boyanın yanında gökkuşağı, yıldızlı sim/parıltı ve gece kâğıdında parlayan 3 katmanlı neon fırça.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon bg-sky">🌀</div>
+          <h3>Ayna / Mandala Modu</h3>
+          <p>1x, 2x yatay/dikey, 4x ve 6x/8x radyal simetri ile tek parmak hareketiyle göz alıcı mandalalar oluşturun.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon bg-peach">🍓</div>
+          <h3>30 Çıkartma &amp; Şekiller</h3>
+          <p>5 tema paketinden çıkartmaları tuvale ekleyin; iki parmakla veya üst çubuktan büyütün, küçültün, döndürün ve aynalayın.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon bg-honey">🖼️</div>
+          <h3>Fotoğraf Boya &amp; Galeri</h3>
+          <p>Depolama izni istemeyen sistem fotoğraf seçicisiyle fotoğraf boyayın; çizimler otomatik kaydedilir ve tek tıkla PNG olarak galeriye aktarılır.</p>
+        </article>
+      </div>
+
+      <div class="themes-row" aria-label="Boyama sayfası temaları">
+        <span class="theme-pill bg-peach">🐱 Sevimli Hayvanlar (6)</span>
+        <span class="theme-pill bg-lavender">🦄 Büyülü Dünya (6)</span>
+        <span class="theme-pill bg-mint">🌸 Doğa ve Mevsimler (6)</span>
+        <span class="theme-pill bg-sky">🚀 Uzay ve Macera (6)</span>
+        <span class="theme-pill bg-pink">🧁 Tatlılar ve Eşyalar (6)</span>
+      </div>
+    </section>
+
+    <section id="ekran-goruntuleri">
+      <div class="section-head">
+        <div class="section-kicker">Gerçek Tablet Görüntüleri</div>
+        <h2>Samsung SM-X230 üzerinde yakalandı</h2>
+        <p>Büyütmek için herhangi bir ekran görüntüsüne dokunabilirsiniz.</p>
+      </div>
+
+      <div class="shots-grid">
+        <figure class="shot-card">
+          <button class="shot-trigger" type="button" data-src="screenshots/home.webp" data-title="Ana Ekran" data-caption="Kaldığın Yerden Devam Et kartı ve 4 büyük pastel mod kartı.">
+            <img src="screenshots/home.webp" alt="Renkli Atölyem ana ekranı" width="1280" height="800" loading="lazy">
+            <figcaption class="shot-meta"><strong>Ana Ekran</strong><span>Son çizime hızlı dönüş ve 4 anlaşılır mod</span></figcaption>
+          </button>
+        </figure>
+
+        <figure class="shot-card">
+          <button class="shot-trigger" type="button" data-src="screenshots/neon-mandala.webp" data-title="Gece Kâğıdı &amp; Neon Mandala" data-caption="Kesintisiz 3 katmanlı neon ışıklı fırça ve 6x radyal simetri modu.">
+            <img src="screenshots/neon-mandala.webp" alt="Gece kâğıdı üzerinde 6x neon mandala çizimi" width="1280" height="800" loading="lazy">
+            <figcaption class="shot-meta"><strong>Gece &amp; Neon Mandala</strong><span>3 katmanlı parlak neon tüp ve Ayna 6x</span></figcaption>
+          </button>
+        </figure>
+
+        <figure class="shot-card">
+          <button class="shot-trigger" type="button" data-src="screenshots/coloring-book.webp" data-title="Boyama Kitabı (1. Bölüm)" data-caption="Sevimli Hayvanlar, Büyülü Dünya ve Doğa temalarından seçme sayfalar.">
+            <img src="screenshots/coloring-book.webp" alt="Boyama Kitabı 30 sayfa önizleme ekranı" width="1280" height="800" loading="lazy">
+            <figcaption class="shot-meta"><strong>Boyama Kitabı</strong><span>5 temada 30 keskin vektör çizim sayfası</span></figcaption>
+          </button>
+        </figure>
+
+        <figure class="shot-card">
+          <button class="shot-trigger" type="button" data-src="screenshots/coloring-more.webp" data-title="Uzay, Dinozor ve Tatlılar" data-caption="Astronot kedi, uyuyan ay, dinozor, uçan daire, cupcake, pasta ve bisiklet.">
+            <img src="screenshots/coloring-more.webp" alt="Uzay ve Tatlılar boyama sayfaları" width="1280" height="800" loading="lazy">
+            <figcaption class="shot-meta"><strong>Uzay &amp; Tatlılar</strong><span>Roket, dinozor, dondurma, pasta ve kupa</span></figcaption>
+          </button>
+        </figure>
+
+        <figure class="shot-card">
+          <button class="shot-trigger" type="button" data-src="screenshots/stickers.webp" data-title="Akıllı Boyama &amp; Çıkartmalar" data-caption="Taşmayan kova dolgu, sim fırçası ve 5 temalı çıkartma çekmecesi.">
+            <img src="screenshots/stickers.webp" alt="Boyanmış pasta, cupcake çıkartması ve 5 temalı çıkartma çekmecesi" width="1280" height="800" loading="lazy">
+            <figcaption class="shot-meta"><strong>Taşmayan Boyama &amp; Çıkartmalar</strong><span>Sim fırçası, kova dolgu ve 5 tema sekmesi</span></figcaption>
+          </button>
+        </figure>
+
+        <figure class="shot-card">
+          <button class="shot-trigger" type="button" data-src="screenshots/paper-textures.webp" data-title="10 Kâğıt Dokusu" data-caption="Beyaz, krem, pastel tonlar, noktalı/kareli defter, gece gökyüzü ve kara tahta.">
+            <img src="screenshots/paper-textures.webp" alt="10 farklı kâğıt ve arka plan dokusu" width="1280" height="800" loading="lazy">
+            <figcaption class="shot-meta"><strong>10 Kâğıt Dokusu</strong><span>Pastel kağıtlar, defterler, gece ve kara tahta</span></figcaption>
+          </button>
+        </figure>
+
+        <figure class="shot-card">
+          <button class="shot-trigger" type="button" data-src="screenshots/gallery.webp" data-title="Resimlerim Galerisi" data-caption="Otomatik kaydedilen çizimleri yeniden açıp düzenlemeye devam edin.">
+            <img src="screenshots/gallery.webp" alt="Resimlerim galeri ekranı" width="1280" height="800" loading="lazy">
+            <figcaption class="shot-meta"><strong>Resimlerim</strong><span>Otomatik kayıt ve tek dokunuşla devam et</span></figcaption>
+          </button>
+        </figure>
+
+        <figure class="shot-card">
+          <button class="shot-trigger" type="button" data-src="screenshots/confirm-dialog.webp" data-title="Sade Onay Penceresi" data-caption="Ebeveyn kilidi olmadan, Geri Al ile kurtarılabilir dostça onay penceresi.">
+            <img src="screenshots/confirm-dialog.webp" alt="Temizleme için Emin misin onay penceresi" width="1280" height="800" loading="lazy">
+            <figcaption class="shot-meta"><strong>Dostça Onay</strong><span>Ebeveyn kilidi yok, Geri Al her zaman hazır</span></figcaption>
+          </button>
+        </figure>
+      </div>
+    </section>
+
+    <section id="kurulum">
+      <div class="section-head">
+        <div class="section-kicker">Kurulum Rehberi</div>
+        <h2>3 adımda tablete kurun</h2>
+        <p>Google Play gerekmez; doğrudan bu sayfadan indirip güvenle kurabilirsiniz.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>APK Dosyasını İndirin</h3>
+          <p>Android tabletinizin tarayıcısından <strong>APK İndir</strong> butonuna dokunarak <code>renkli-atolyem.apk</code> dosyasını indirin.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Yükleme İznini Açın</h3>
+          <p>İndirilenler'den dosyaya dokunun. Android sorarsa tarayıcı için <em>"Bu kaynaktan izin ver"</em> seçeneğini açın.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Yükle &amp; Boyamaya Başla</h3>
+          <p><strong>Yükle</strong>'ye basın. İnternet izni ve hesap istemez; yatay tablet ekranında hemen kullanıma hazırdır.</p>
+        </div>
+      </div>
+
+      <div class="spec-box" aria-label="Teknik özellikler">
+        <div class="spec-item"><span>Sürüm</span><strong>v1.0.0 (Debug APK)</strong></div>
+        <div class="spec-item"><span>Boyut</span><strong>27 MB</strong></div>
+        <div class="spec-item"><span>Platform</span><strong>Android 12+ (minSdk 31)</strong></div>
+        <div class="spec-item"><span>Yön &amp; Cihaz</span><strong>Yatay Tablet Odaklı</strong></div>
+        <div class="spec-item"><span>Gizlilik</span><strong>%100 Çevrimdışı / Reklamsız</strong></div>
+        <div class="spec-item"><span>Altyapı</span><strong>Kotlin + Jetpack Compose</strong></div>
+      </div>
+    </section>
+
+    <section class="cta-box">
+      <h2>Hayal gücünü renklendirmeye hazır mısın?</h2>
+      <p>Renkli Atölyem'i hemen tabletine indir; kedi, unicorn ve uzay roketi boya ya da gece kâğıdında ışıklı mandalalar çiz!</p>
+      <a class="btn btn-primary" href="renkli-atolyem.apk" download="renkli-atolyem.apk">
+        ⬇ Renkli Atölyem APK İndir (27 MB)
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <a href="../">ÖMER LABS</a> • omergeziciler@gmail.com</p>
+  </footer>
+
+  <!-- Native modal lightbox with declarative light-dismiss and Escape support -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-top">
+      <h1 id="lightbox-title">Ekran Görüntüsü</h1>
+      <form method="dialog">
+        <button class="lightbox-close" type="submit" autofocus>Kapat ✕</button>
+      </form>
+    </div>
+    <img id="lightbox-img" src="screenshots/neon-mandala.webp" alt="" width="1280" height="800">
+    <p id="lightbox-caption"></p>
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById('lightbox');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCaption = document.getElementById('lightbox-caption');
+
+    document.querySelectorAll('.shot-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lbTitle.textContent = btn.dataset.title || 'Ekran Görüntüsü';
+        lbImg.src = btn.dataset.src || '';
+        lbImg.alt = btn.dataset.title || '';
+        lbCaption.textContent = btn.dataset.caption || '';
+        dialog.showModal();
+      });
+    });
+
+    // Light-dismiss fallback for browsers without <dialog closedby> support (e.g. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+      dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) dialog.close(); });
+    }
+  </script>
+</body>
+</html>
