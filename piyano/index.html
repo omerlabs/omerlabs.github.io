@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PİYANO — Ada için Kuyruklu Tablet Piyanosu (Android APK) | ÖMER LABS</title>
+  <meta name="description" content="Yamaha C5 Salamander konser piyanosu ses örnekleri, 3 seçilebilir premium tema, 14 şarkılık takip modu, nota ve kulak keşfi, yerel kayıt ve sıfır reklam ile PİYANO Android tablet APK.">
+  <meta property="og:title" content="PİYANO — Ada için Premium Tablet Piyanosu (Android APK)">
+  <meta property="og:description" content="Gerçekçi stereo kuyruklu piyano sesi, 3 zarif tema, sıfır baskılı şarkı takip ve keşif deneyimi. Tamamen çevrimdışı ve reklamsız.">
+  <meta property="og:image" content="screenshots/hero-classic.webp">
+  <meta name="theme-color" content="#140e0a">
+  <link rel="icon" type="image/webp" href="screenshots/app-icon.webp">
+  <link rel="apple-touch-icon" href="screenshots/app-icon.webp">
+  <style>
+    :root {
+      --bg: #120c08;
+      --bg-warm: #1d140e;
+      --surface: rgba(34, 24, 18, 0.84);
+      --surface-solid: #241913;
+      --surface-soft: rgba(45, 32, 23, 0.62);
+      --border: rgba(213, 175, 106, 0.20);
+      --border-strong: rgba(213, 175, 106, 0.48);
+      --gold: #d5af6a;
+      --gold-bright: #f3d999;
+      --gold-deep: #a98142;
+      --felt: #6e1a22;
+      --bronze: #c29b84;
+      --text: #f6ede0;
+      --muted: #cab8a2;
+      --dim: #927f6a;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 48% at 50% 0%, rgba(213, 175, 106, 0.16) 0%, transparent 62%),
+        radial-gradient(ellipse 55% 40% at 12% 38%, rgba(110, 26, 34, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 45% at 88% 72%, rgba(169, 129, 66, 0.10) 0%, transparent 60%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100dvh;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    /* Sticky brass-rimmed top navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 12, 8, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(36, 25, 19, 0.9);
+      border: 1px solid var(--border-strong);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .back-link:hover { transform: translateX(-2px); border-color: var(--gold-bright); }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .nav-pill:hover {
+      color: var(--text);
+      border-color: var(--border);
+      background: rgba(213, 175, 106, 0.08);
+    }
+    .nav-pill.primary {
+      color: #1c120c;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    main { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero section */
+    .hero {
+      padding: clamp(32px, 5vw, 64px) 0 clamp(28px, 4vw, 48px);
+      text-align: center;
+      position: relative;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .flourish {
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .flourish.flip { background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 18px;
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border-strong);
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 1.5rem + 4vw, 4.4rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #fff6df 0%, var(--gold-bright) 48%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 14px;
+    }
+    .hero-lead {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      font-size: clamp(1rem, 0.92rem + 0.4vw, 1.18rem);
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-primary {
+      color: #1c120c;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+      box-shadow: 0 12px 32px rgba(213, 175, 106, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(213, 175, 106, 0.40);
+    }
+    .btn-ghost {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--gold-bright); }
+
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: clamp(28px, 4vw, 44px);
+    }
+    .trust-chip {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    /* Realistic tablet bezel frame */
+    .tablet-frame {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #32241b 0%, #150e0a 52%, #241913 100%);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(243, 217, 153, 0.24),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    }
+    .tablet-screen {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 18px;
+      background: #140e0a;
+    }
+
+    /* Sections */
+    section { padding: clamp(36px, 5vw, 68px) 0; }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .section-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Decorative brass divider with burgundy felt whisper */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+      margin: 6px 0;
+    }
+
+    /* Theme switcher stage */
+    .theme-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .theme-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .theme-tab:hover { border-color: var(--border-strong); color: var(--text); }
+    .theme-tab[aria-pressed="true"] {
+      background: linear-gradient(135deg, rgba(213, 175, 106, 0.24), rgba(213, 175, 106, 0.10));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .theme-caption {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 14px;
+    }
+
+    /* Cards grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .card h3 {
+      font-family: var(--serif);
+      font-size: 1.16rem;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(213, 175, 106, 0.12);
+      border: 1px solid rgba(213, 175, 106, 0.25);
+    }
+
+    /* Song repertoire list */
+    .songs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .song-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .song-title { font-family: var(--serif); font-size: 0.98rem; color: var(--text); }
+    .song-meta { font-size: 0.78rem; color: var(--dim); }
+    .song-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      background: rgba(213, 175, 106, 0.08);
+    }
+    .song-badge.two {
+      color: #e6d4c8;
+      background: rgba(194, 155, 132, 0.14);
+      border-color: rgba(194, 155, 132, 0.35);
+    }
+
+    /* Gallery grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .shot-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .shot-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+    .shot-btn img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .shot-cap {
+      padding: 10px 6px 4px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .shot-cap strong {
+      display: block;
+      font-family: var(--serif);
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    /* Download panel */
+    .download-box {
+      background:
+        radial-gradient(ellipse 70% 80% at 80% 0%, rgba(213, 175, 106, 0.14), transparent 65%),
+        var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 40px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .dl-grid { grid-template-columns: 1fr; } }
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin: 16px 0 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .spec-list strong { color: var(--text); }
+    .hash-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(12, 8, 6, 0.72);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hash-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--gold-bright);
+      word-break: break-all;
+    }
+    .copy-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(213, 175, 106, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-bright);
+    }
+    .install-steps {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 12px;
+    }
+    .install-steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .install-steps li::before {
+      content: counter(step);
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1c120c;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    }
+
+    /* Native modal lightbox dialog (with Modern Web Guidance scroll containment) */
+    dialog:modal {
+      overscroll-behavior: contain;
+      max-width: min(94vw, 1180px);
+      max-height: 92dvh;
+      margin: auto;
+      padding: 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      background: #1a120d;
+      color: var(--text);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(8, 5, 3, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 6px 12px;
+    }
+    .dlg-head h2 {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      margin: 0;
+    }
+    .dlg-close {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(213, 175, 106, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    dialog img {
+      width: 100%;
+      max-height: 78dvh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    footer {
+      max-width: 1140px;
+      margin: 24px auto 0;
+      padding: 28px 20px 44px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--dim);
+      font-size: 0.84rem;
+      display: grid;
+      gap: 6px;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="back-link" href="../">← ÖMER LABS</a>
+      <nav class="nav-links" aria-label="Sayfa bölümleri">
+        <a class="nav-pill" href="#temalar">Temalar</a>
+        <a class="nav-pill" href="#ozellikler">Özellikler</a>
+        <a class="nav-pill" href="#repertuvar">Repertuvar</a>
+        <a class="nav-pill" href="#goruntuler">Görseller</a>
+        <a class="nav-pill primary" href="#indir">APK İndir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="flourish" aria-hidden="true"></span>
+        <span>ADA için Özel Tasarım</span>
+        <span class="flourish flip" aria-hidden="true"></span>
+      </div>
+      <img class="hero-icon" src="screenshots/app-icon.webp" alt="PİYANO uygulama ikonu" width="192" height="192">
+      <h1>PİYANO</h1>
+      <p class="hero-lead">
+        Kuyruklu konser piyanosu sıcaklığında, tamamen çevrimdışı ve reklamsız tablet piyanosu.
+        Puan, süre veya yıldız baskısı olmadan; yalnızca sakin rehber ışıklar ve gerçek stereo ses.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="piyano.apk" download="PIYANO-v1.0.0.apk">
+          <span aria-hidden="true">↓</span>
+          <span>APK İndir (17.5 MB)</span>
+        </a>
+        <a class="btn btn-ghost" href="#goruntuler">Ekran Görüntüleri</a>
+      </div>
+      <div class="trust-strip" aria-label="Öne çıkan özellikler">
+        <span class="trust-chip">Android 8.0+ · Yatay Tablet</span>
+        <span class="trust-chip">Yamaha C5 Salamander Stereo Ses</span>
+        <span class="trust-chip">3 Premium Tema</span>
+        <span class="trust-chip">14 Şarkı · İki El Rehberi</span>
+        <span class="trust-chip">İnternet İzni Yok · Reklamsız</span>
+      </div>
+
+      <figure class="tablet-frame">
+        <img
+          class="tablet-screen"
+          src="screenshots/hero-classic.webp"
+          alt="PİYANO uygulaması Klasik Ahşap temasında tablet ana ekranı ve altın ADA imzalı kapak"
+          width="1600"
+          height="1000"
+          fetchpriority="high"
+        >
+      </figure>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="temalar">
+      <div class="section-head">
+        <div class="section-kicker">3 Seçilebilir Görünüm</div>
+        <h2>İstediğin Atmosferi Seç</h2>
+        <p>Her tema özenle ayarlanmış gövde dokusu, keçe şerit, fildişi tuş gölgeleri ve yumuşak sahne ışığıyla gelir.</p>
+      </div>
+
+      <div class="theme-tabs" role="group" aria-label="Tema önizlemesi">
+        <button class="theme-tab" type="button" data-src="screenshots/hero-classic.webp" data-alt="Klasik Ahşap teması: koyu ceviz gövde, bordo keçe şerit ve sıcak altın detaylar" data-caption="Klasik Ahşap — Koyu ceviz ve abanoz gövde, bordo keçe şerit, altın yaldızlı ADA imzası." aria-pressed="true">
+          <span class="swatch" style="background:linear-gradient(135deg,#563421,#6e1a22)"></span>
+          <span>Klasik Ahşap</span>
+        </button>
+        <button class="theme-tab" type="button" data-src="screenshots/theme-cream.webp" data-alt="Krem Butik teması: bal ceviz kapak, mat fildişi tuşlar ve şampanya vurgular" data-caption="Krem Butik — Sıcak bal ceviz kapak, ferah krem sahne ve zarif şampanya tonları." aria-pressed="false">
+          <span class="swatch" style="background:linear-gradient(135deg,#f3ece1,#9c7b56)"></span>
+          <span>Krem Butik</span>
+        </button>
+        <button class="theme-tab" type="button" data-src="screenshots/theme-night.webp" data-alt="Gece Sahnesi teması: koyu antrasit sahne, yumuşak mavi sol el ve altın sağ el ışıkları" data-caption="Gece Sahnesi — Koyu antrasit konser atmosferi, yumuşak mavi ve şampanya altın rehber ışıkları." aria-pressed="false">
+          <span class="swatch" style="background:linear-gradient(135deg,#181d27,#8eb0d5)"></span>
+          <span>Gece Sahnesi</span>
+        </button>
+      </div>
+
+      <figure class="tablet-frame">
+        <img
+          id="theme-preview-img"
+          class="tablet-screen"
+          src="screenshots/hero-classic.webp"
+          alt="Klasik Ahşap teması: koyu ceviz gövde, bordo keçe şerit ve sıcak altın detaylar"
+          width="1600"
+          height="1000"
+          loading="lazy"
+        >
+      </figure>
+      <p id="theme-preview-caption" class="theme-caption">Klasik Ahşap — Koyu ceviz ve abanoz gövde, bordo keçe şerit, altın yaldızlı ADA imzası.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="ozellikler">
+      <div class="section-head">
+        <div class="section-kicker">Sıfır Baskılı Deneyim</div>
+        <h2>Dört Sakin Mod, Dört Zengin Ses</h2>
+        <p>7–10 yaş arası temel düzey piyanistler için gerçek enstrüman hissiyle tasarlandı; puan sayacı, süre baskısı ya da gürültülü uyarılar yok.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <span class="tag">Mod 01</span>
+          <h3>Serbest Çalım</h3>
+          <p>Çoklu dokunma (akor çalma) ve kaydırmalı (glissando) klavye. Varsayılan 2 oktav ve üst şeritten hızlı C2–C7 geçişi.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Mod 02</span>
+          <h3>Şarkı Takip</h3>
+          <p>Düşen notalar, doğru tuşa basana kadar bekleyen pratik modu, tempo ayarı, iki el renk ayrımı ve isteğe bağlı parmak numarası.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Mod 03</span>
+          <h3>Keşif</h3>
+          <p><em>İsimle Bul</em>, <em>Portede Bul</em> (sol anahtarı dizeği) ve <em>Kulakla Bul</em>. Sınırsız deneme ve yumuşak ipucu ışığı.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Mod 04</span>
+          <h3>Kayıtlarım</h3>
+          <p>Çalınan melodiler yalnızca tablette saklanır. İsim ver, düzenle, sil ve ışıldayan tuşlarla canlı tekrar dinle.</p>
+        </article>
+      </div>
+
+      <div style="height:22px"></div>
+
+      <div class="grid-4">
+        <article class="card">
+          <h3>Akustik Piyano</h3>
+          <p>C2–C7 aralığında 21 gerçek stereo 44.1 kHz Yamaha C5 Salamander Grand Piano ses örneği ve salon yankısı.</p>
+        </article>
+        <article class="card">
+          <h3>Elektrik Piyano</h3>
+          <p>Sıcak ve kadifemsi Rhodes tarzı armonik sentez, hafif stereo tremolo ve velocity hassasiyeti.</p>
+        </article>
+        <article class="card">
+          <h3>Müzik Kutusu</h3>
+          <p>Işıltılı çelik tarak tınıları ve yumuşak ahşap kutu rezonansıyla masalsı ezgiler.</p>
+        </article>
+        <article class="card">
+          <h3>Konser Arpı</h3>
+          <p>Karplus-Strong tel modeliyle doğal parmak dokunuşu, stereo yerleşim ve tek dokunuşlu <strong>Sustain</strong> pedalı.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="repertuvar">
+      <div class="section-head">
+        <div class="section-kicker">14 Yerleşik Eser</div>
+        <h2>Kolaydan İleriye Kamu Malı Repertuvar</h2>
+        <p>Türkçe sevilen çocuk ezgileri, İstanbul türküsü ve evrensel klasikler — tamamı 2 oktav penceresine ergonomik biçimde uyarlandı.</p>
+      </div>
+
+      <div class="songs-grid">
+        <div class="song-item"><div><div class="song-title">Küçük Yıldız</div><div class="song-meta">Evrensel Klasik · 88 BPM</div></div><span class="song-badge">Kolay</span></div>
+        <div class="song-item"><div><div class="song-title">Küçük Kurbağa</div><div class="song-meta">Türk Çocuk Şarkısı · 94 BPM</div></div><span class="song-badge">Kolay</span></div>
+        <div class="song-item"><div><div class="song-title">Küçük Kuzu</div><div class="song-meta">Çocuk Ezgisi · 96 BPM</div></div><span class="song-badge">Kolay</span></div>
+        <div class="song-item"><div><div class="song-title">Londra Köprüsü</div><div class="song-meta">Çocuk Ezgisi · 100 BPM</div></div><span class="song-badge">Kolay</span></div>
+        <div class="song-item"><div><div class="song-title">Kürek Çek</div><div class="song-meta">Evrensel Kanon · 96 BPM</div></div><span class="song-badge">Kolay</span></div>
+        <div class="song-item"><div><div class="song-title">Ali Baba'nın Çiftliği</div><div class="song-meta">Türk Çocuk Şarkısı · 104 BPM</div></div><span class="song-badge">Kolay</span></div>
+        <div class="song-item"><div><div class="song-title">Neşeye Övgü</div><div class="song-meta">L. van Beethoven · 98 BPM</div></div><span class="song-badge two">Orta · İki El</span></div>
+        <div class="song-item"><div><div class="song-title">Mutlu Yıllar</div><div class="song-meta">Evrensel Klasik · 94 BPM</div></div><span class="song-badge">Orta</span></div>
+        <div class="song-item"><div><div class="song-title">Çanlar Çalıyor</div><div class="song-meta">J. Lord Pierpont · 114 BPM</div></div><span class="song-badge two">Orta · İki El</span></div>
+        <div class="song-item"><div><div class="song-title">Brahms'ın Ninnisi</div><div class="song-meta">J. Brahms · 84 BPM</div></div><span class="song-badge">Orta</span></div>
+        <div class="song-item"><div><div class="song-title">Üsküdar'a Gider İken</div><div class="song-meta">Geleneksel İstanbul · 104 BPM</div></div><span class="song-badge">Orta</span></div>
+        <div class="song-item"><div><div class="song-title">Menuet</div><div class="song-meta">J. S. Bach · 108 BPM</div></div><span class="song-badge two">İleri · İki El</span></div>
+        <div class="song-item"><div><div class="song-title">Türk Marşı</div><div class="song-meta">W. A. Mozart · 112 BPM</div></div><span class="song-badge two">İleri · İki El</span></div>
+        <div class="song-item"><div><div class="song-title">Für Elise</div><div class="song-meta">L. van Beethoven · 96 BPM</div></div><span class="song-badge two">İleri · İki El</span></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="goruntuler">
+      <div class="section-head">
+        <div class="section-kicker">Gerçek Tablet Görüntüleri</div>
+        <h2>Doğrudan Samsung SM-X230'dan</h2>
+        <p>Büyütmek için herhangi bir ekran görüntüsüne dokun.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <button class="shot-btn" type="button" data-full="screenshots/falling-notes.webp" data-title="Şarkı Takip — Neşeye Övgü (İki El)">
+          <img src="screenshots/falling-notes.webp" alt="Neşeye Övgü düşen notalar ve iki el rehberi" width="1600" height="1000" loading="lazy">
+          <div class="shot-cap"><strong>Şarkı Takip &amp; Bekleme Modu</strong>Sağ el altın, sol el bronz çubuklarla ve parmak numaralarıyla.</div>
+        </button>
+
+        <button class="shot-btn" type="button" data-full="screenshots/songs-library.webp" data-title="14 Eserlik Şarkı Kütüphanesi">
+          <img src="screenshots/songs-library.webp" alt="Şarkı kütüphanesi 14 eser görünümü" width="1600" height="1000" loading="lazy">
+          <div class="shot-cap"><strong>Şarkı Kütüphanesi</strong>Kolay, Orta ve İleri filtreleriyle tüm eserler tek ekranda.</div>
+        </button>
+
+        <button class="shot-btn" type="button" data-full="screenshots/quiz-staff.webp" data-title="Keşif — Portede Bul (Sol Anahtarı)">
+          <img src="screenshots/quiz-staff.webp" alt="Sol anahtarı dizeğinde nota bulma ekranı" width="1600" height="1000" loading="lazy">
+          <div class="shot-cap"><strong>Portede Bul</strong>Sıfır baskılı dizek, isim ve kulak egzersizleri.</div>
+        </button>
+
+        <button class="shot-btn" type="button" data-full="screenshots/settings.webp" data-title="Ayarlar — Temalar, Sesler ve Tuş Etiketleri">
+          <img src="screenshots/settings.webp" alt="Tema, ses ve Do-Re-Mi etiket ayarları" width="1600" height="1000" loading="lazy">
+          <div class="shot-cap"><strong>Kişiselleştirme Ayarları</strong>3 tema önizlemesi, 4 enstrüman, Do-Re-Mi / C-D-E / Kapalı etiketleri.</div>
+        </button>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="indir">
+      <div class="download-box">
+        <div class="dl-grid">
+          <div>
+            <div class="section-kicker">Android Tablet Kurulum Paketi</div>
+            <h2>PİYANO v1.0.0</h2>
+            <p style="color:var(--muted)">Gerçekçi ses bankası APK içine gömülüdür; kurulduktan sonra internet bağlantısına hiç ihtiyaç duymaz.</p>
+            <ul class="spec-list">
+              <li><strong>Paket:</strong> com.ada.piyano</li>
+              <li><strong>Boyut:</strong> 17.5 MB (R8 ile küçültülmüş release APK)</li>
+              <li><strong>Gereksinim:</strong> Android 8.0+ (API 26), yatay ekran</li>
+              <li><strong>İzinler:</strong> İnternet veya depolama izni yok</li>
+            </ul>
+            <a class="btn btn-primary" href="piyano.apk" download="PIYANO-v1.0.0.apk">
+              <span aria-hidden="true">↓</span>
+              <span>piyano.apk İndir (17.5 MB)</span>
+            </a>
+            <div class="hash-box">
+              <code id="sha256-text">SHA-256: 4c0ee4ad18c931e10250b90a9601dbe2dfa68ebda32fd72b560f0967866348e8</code>
+              <button class="copy-btn" type="button" id="copy-hash">Kopyala</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-kicker">Hızlı Kurulum</div>
+            <h3 style="font-family:var(--serif);font-size:1.25rem;margin-bottom:14px">3 Adımda Tablette</h3>
+            <ol class="install-steps">
+              <li><span><strong>APK İndir</strong> düğmesine dokunarak <code>piyano.apk</code> dosyasını tablete kaydet.</span></li>
+              <li><span>İndirilen dosyayı aç. Android sorarsa tarayıcın için <strong>“Bilinmeyen kaynaklardan yüklemeye izin ver”</strong> seçeneğini onayla.</span></li>
+              <li><span>Uygulamayı aç, tableti yatay tut ve Ada ile müziğin keyfini çıkar.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>ADA için özenle hazırlandı · Tamamen çevrimdışı · Sıfır reklam</div>
+    <div>Piyano ses örnekleri: Salamander Grand Piano (Alexander Holm, CC BY 3.0)</div>
+    <div>© 2026 <a href="../">ÖMER LABS</a></div>
+  </footer>
+
+  <!-- Native modal lightbox with declarative light-dismiss and scroll containment -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="dlg-head">
+      <h2 id="lightbox-title">Ekran Görüntüsü</h2>
+      <form method="dialog">
+        <button class="dlg-close" type="submit" autofocus>Kapat</button>
+      </form>
+    </div>
+    <img id="lightbox-img" src="" alt="" width="1600" height="1000">
+  </dialog>
+
+  <script>
+    // Theme showcase switcher
+    const themeTabs = document.querySelectorAll('.theme-tab');
+    const themeImg = document.getElementById('theme-preview-img');
+    const themeCap = document.getElementById('theme-preview-caption');
+    themeTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        themeTabs.forEach((t) => t.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        themeImg.src = btn.dataset.src;
+        themeImg.alt = btn.dataset.alt;
+        themeCap.textContent = btn.dataset.caption;
+      });
+    });
+
+    // Accessible lightbox modal
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    document.querySelectorAll('.shot-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lightboxTitle.textContent = btn.dataset.title;
+        lightboxImg.src = btn.dataset.full;
+        lightboxImg.alt = btn.dataset.title;
+        lightbox.showModal();
+      });
+    });
+
+    // Fallback light-dismiss for browsers without <dialog closedby="any"> support (e.g. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      lightbox.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e, lightbox); });
+      lightbox.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e, lightbox)) lightbox.close();
+      });
+    }
+
+    // Copy SHA-256 checksum
+    const copyBtn = document.getElementById('copy-hash');
+    const shaFull = '4c0ee4ad18c931e10250b90a9601dbe2dfa68ebda32fd72b560f0967866348e8';
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shaFull);
+        copyBtn.textContent = 'Kopyalandı';
+        setTimeout(() => { copyBtn.textContent = 'Kopyala'; }, 1800);
+      } catch {
+        copyBtn.textContent = 'Seçip kopyala';
+      }
+    });
+  </script>
+</body>
+</html>
