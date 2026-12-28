@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ŞAH MAT — 3D Satranç (Android Tablet APK) | ÖMER LABS</title>
+  <meta name="description" content="Klasik Staunton 3D taşlar, Google Filament PBR materyaller, 8 hazır premium tema, 5 seviyeli çevrimdışı satranç motoru ve karşılıklı tablet oyun modlarıyla ŞAH MAT Android APK.">
+  <meta property="og:title" content="ŞAH MAT — Premium 3D Satranç (Android APK)">
+  <meta property="og:description" content="8 premium malzeme teması, 5 zorluk seviyesi, karşılıklı oynama ve tamamen çevrimdışı FIDE kurallı satranç.">
+  <meta property="og:image" content="screenshots/hero-glass.webp">
+  <meta name="theme-color" content="#0d0b09">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <style>
+    :root {
+      --bg: #0c0a08;
+      --surface: rgba(24, 20, 16, 0.78);
+      --surface-soft: rgba(34, 28, 22, 0.62);
+      --border: rgba(226, 190, 107, 0.16);
+      --border-strong: rgba(226, 190, 107, 0.42);
+      --gold: #dfb864;
+      --gold-soft: #f2d590;
+      --gold-dark: #b98f3f;
+      --emerald: #3bd69c;
+      --blue: #7ec8e3;
+      --text: #f7f1e7;
+      --muted: #b5a795;
+      --dim: #7f7364;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 50% at 22% 0%, rgba(223, 184, 100, 0.14) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 45% at 88% 18%, rgba(126, 200, 227, 0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 45% at 50% 100%, rgba(140, 82, 46, 0.10) 0%, transparent 60%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+      color: var(--gold-soft);
+      background: rgba(223, 184, 100, 0.10);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Sticky glass top nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 10, 8, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: auto;
+      padding: 13px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(28, 23, 18, 0.85);
+      border: 1px solid rgba(223, 184, 100, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .back-link:hover { transform: translateX(-2px); border-color: var(--gold); }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-pill:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .wrap { max-width: 1160px; margin: auto; padding: 38px 20px 68px; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr 1.08fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 38px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(223, 184, 100, 0.14);
+      color: var(--gold-soft);
+      border: 1px solid rgba(223, 184, 100, 0.32);
+    }
+    .badge.cool {
+      background: rgba(126, 200, 227, 0.12);
+      color: #a8e1f5;
+      border-color: rgba(126, 200, 227, 0.28);
+    }
+    .badge.mint {
+      background: rgba(59, 214, 156, 0.12);
+      color: #84ecc4;
+      border-color: rgba(59, 214, 156, 0.28);
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(40px, 5.4vw, 62px);
+      line-height: 1.05;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #fffaf0 0%, #f1d48d 55%, #c99d4b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hairline {
+      width: 110px;
+      height: 2px;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .lead {
+      font-size: 16.5px;
+      color: #dfd5c7;
+      margin-bottom: 26px;
+      max-width: 52ch;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #e8c471 0%, #c99c45 100%);
+      color: #19120a;
+      font-weight: 800;
+      font-size: 15.5px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      box-shadow: 0 14px 34px rgba(210, 165, 72, 0.30);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(210, 165, 72, 0.44); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-secondary:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .meta-line { font-size: 12.8px; color: var(--muted); }
+
+    .hero-frame {
+      position: relative;
+      background: #070605;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 8px;
+      cursor: zoom-in;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .hero-frame:hover { transform: translateY(-3px); border-color: var(--gold-soft); }
+    .hero-frame img { width: 100%; height: auto; display: block; border-radius: 13px; }
+    .hero-cap {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #f4efe6;
+      background: rgba(12, 10, 8, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 26px 0 48px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin-bottom: 2px;
+    }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    section { margin-bottom: 52px; }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 3vw, 31px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    .sec-sub { color: var(--muted); margin-bottom: 22px; font-size: 15px; max-width: 66ch; }
+
+    /* Themes grid */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .theme-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .swatches { display: flex; align-items: center; margin-bottom: 12px; }
+    .sw {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      margin-right: -7px;
+    }
+    .sw.accent { width: 15px; height: 15px; margin-right: 0; }
+    .theme-card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; color: var(--text); }
+    .theme-card p { font-size: 12.5px; color: var(--muted); }
+
+    /* Feature cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card .icon {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      background: rgba(223, 184, 100, 0.14);
+      border: 1px solid rgba(223, 184, 100, 0.28);
+      color: var(--gold-soft);
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Levels strip */
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .lvl {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .lvl-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(223, 184, 100, 0.18);
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+    .lvl h3 { font-size: 15px; font-weight: 700; }
+    .lvl .elo { font-size: 13px; font-weight: 700; color: var(--gold); margin: 2px 0 4px; }
+    .lvl p { font-size: 12px; color: var(--muted); }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .shot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .shot:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .shot.wide { grid-column: 1 / -1; }
+    .shot img { width: 100%; height: auto; border-radius: 12px; display: block; }
+    .shot figcaption { padding: 10px 6px 3px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .shot figcaption span.tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-soft);
+      background: rgba(223, 184, 100, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Steps & Tech */
+    .steps { counter-reset: st; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .step::before {
+      counter-increment: st;
+      content: counter(st);
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(223, 184, 100, 0.16);
+      color: var(--gold-soft);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .step h3 { font-size: 16px; margin-bottom: 6px; }
+    .step p { font-size: 14px; color: var(--muted); }
+
+    .tech-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 24px;
+    }
+    .tech-box strong { color: var(--text); }
+    .hash {
+      grid-column: 1 / -1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      word-break: break-all;
+      color: var(--blue);
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Native Lightbox Dialog */
+    dialog#lightbox {
+      margin: auto;
+      background: transparent;
+      border: none;
+      padding: 16px;
+      max-width: min(94vw, 1180px);
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(6, 5, 4, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    dialog#lightbox img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      border: 1px solid var(--border);
+    }
+    .lb-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      color: #e6dfd5;
+      font-size: 13px;
+    }
+    .lb-close {
+      background: rgba(34, 28, 22, 0.94);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Subtle compositor-only fade reveal when reduced motion is not requested */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-frame, .stat, .theme-card, .card, .lvl, .shot {
+        transition: transform 0.24s ease, border-color 0.24s ease;
+      }
+      dialog#lightbox {
+        opacity: 0;
+        transition: opacity 0.2s ease-out, display 0.2s, overlay 0.2s;
+        transition-behavior: allow-discrete;
+      }
+      dialog#lightbox[open] {
+        opacity: 1;
+      }
+      @starting-style {
+        dialog#lightbox[open] { opacity: 0; }
+      }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--dim);
+      font-size: 13px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 26px 20px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .themes-grid { grid-template-columns: repeat(2, 1fr); }
+      .levels { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .steps, .gallery { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .themes-grid, .levels { grid-template-columns: 1fr; }
+      .hero-cap { position: static; display: inline-block; margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="back-link" href="../">← ÖMER LABS</a>
+      <nav class="nav-links" aria-label="Sayfa bağlantıları">
+        <a class="nav-pill" href="#temalar">8 Tema</a>
+        <a class="nav-pill" href="#seviyeler">5 Seviye</a>
+        <a class="nav-pill" href="#galeri">Görseller</a>
+        <a class="nav-pill" href="#kurulum">Kurulum</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="app-title">
+      <div>
+        <div class="badges">
+          <span class="badge">3D PBR · Filament</span>
+          <span class="badge cool">Android Tablet APK</span>
+          <span class="badge mint">Çevrimdışı · Reklamsız</span>
+        </div>
+        <h1 id="app-title">ŞAH MAT</h1>
+        <div class="hairline" aria-hidden="true"></div>
+        <p class="lead">
+          İlk bakışta tanınabilir klasik <strong>Staunton</strong> 3D taşlar, gerçekçi ahşap, porselen, mermer, metal ve buzlu cam dokular. Karşılıklı oynama ve 5 seviyeli çevrimdışı satranç motoruyla sade, lüks tablet deneyimi.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="sah-mat.apk" download="sah-mat.apk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            APK İndir (22.1 MB)
+          </a>
+          <a class="btn-secondary" href="#galeri">Görselleri İncele</a>
+        </div>
+        <div class="meta-line">Sürüm 1.0 · Android 8.0+ (arm64-v8a) · Reklam, hesap ve internet gerektirmez</div>
+      </div>
+      <div class="hero-frame" role="button" tabindex="0" data-full="screenshots/hero-glass.webp" data-caption="Buzlu Cam &amp; Arduvaz — Samsung tablet ekran görüntüsü" aria-label="Ana ekran görüntüsünü büyüt">
+        <img src="screenshots/hero-glass.webp" alt="ŞAH MAT Android tablet uygulaması — Buzlu Cam ve Arduvaz temasında canlı 3D satranç tahtası" fetchpriority="high" width="1280" height="800">
+        <span class="hero-cap">Tabletten Gerçek Görüntü</span>
+      </div>
+    </section>
+
+    <div class="stats" aria-label="Uygulama özeti">
+      <div class="stat"><strong>8 Tema</strong><span>Ahşap, porselen, mermer, metal, cam</span></div>
+      <div class="stat"><strong>5 Seviye</strong><span>~600 – 2050 Elo Kotlin motor</span></div>
+      <div class="stat"><strong>6× Perft</strong><span>Eksiksiz FIDE kural doğrulaması</span></div>
+      <div class="stat"><strong>%100</strong><span>Çevrimdışı ve reklamsız</span></div>
+    </div>
+
+    <section id="temalar">
+      <h2>8 Hazır Premium Tema</h2>
+      <p class="sec-sub">Her temada birbiriyle uyumlu taş, kare zemini, eğimli çerçeve, masa atmosferi ve arayüz cam tonu bir arada değişir. Tüm setlerde taşlar klasik Staunton formundadır.</p>
+      <div class="themes-grid">
+        <article class="theme-card">
+          <div class="swatches"><span class="sw" style="background:#dec49a"></span><span class="sw" style="background:#4a2e1e"></span><span class="sw accent" style="background:#c9a256"></span></div>
+          <h3>Ceviz &amp; Akçaağaç</h3>
+          <p>Klasik vernikli ahşap &amp; pirinç şerit</p>
+        </article>
+        <article class="theme-card">
+          <div class="swatches"><span class="sw" style="background:#f5f3ec"></span><span class="sw" style="background:#1b4a84"></span><span class="sw accent" style="background:#c9a24b"></span></div>
+          <h3>Kraliyet Porseleni</h3>
+          <p>Parlak İznik sır &amp; altın kuşak</p>
+        </article>
+        <article class="theme-card">
+          <div class="swatches"><span class="sw" style="background:#dfbe6f"></span><span class="sw" style="background:#16181d"></span><span class="sw accent" style="background:#e6c36a"></span></div>
+          <h3>Siyah Mermer &amp; Altın</h3>
+          <p>Damarlı mermer &amp; yaldızlı pirinç</p>
+        </article>
+        <article class="theme-card">
+          <div class="swatches"><span class="sw" style="background:#e2cfa4"></span><span class="sw" style="background:#1e5a3e"></span><span class="sw accent" style="background:#d2b06b"></span></div>
+          <h3>Turnuva Yeşili</h3>
+          <p>Klasik kulüp çuhası &amp; şimşir</p>
+        </article>
+        <article class="theme-card">
+          <div class="swatches"><span class="sw" style="background:#cfd5dc"></span><span class="sw" style="background:#6a503e"></span><span class="sw accent" style="background:#d4d9df"></span></div>
+          <h3>Koyu Stüdyo Metal</h3>
+          <p>Fırçalanmış çelik &amp; bronz alaşım</p>
+        </article>
+        <article class="theme-card">
+          <div class="swatches"><span class="sw" style="background:#efe3c9"></span><span class="sw" style="background:#5b1c1e"></span><span class="sw accent" style="background:#ce9b62"></span></div>
+          <h3>Kırmızı Abanoz</h3>
+          <p>Bordo gül ağacı &amp; sıcak fildişi</p>
+        </article>
+        <article class="theme-card">
+          <div class="swatches"><span class="sw" style="background:#cbe8f4"></span><span class="sw" style="background:#2e3f4d"></span><span class="sw accent" style="background:#7ec8e3"></span></div>
+          <h3>Buzlu Cam &amp; Arduvaz</h3>
+          <p>Yarı saydam kristal &amp; koyu taş</p>
+        </article>
+        <article class="theme-card">
+          <div class="swatches"><span class="sw" style="background:#e8d8bc"></span><span class="sw" style="background:#8c522e"></span><span class="sw accent" style="background:#b47b48"></span></div>
+          <h3>Sıcak Sedir &amp; Mermer</h3>
+          <p>Bal sedir &amp; krem traverten</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ozellikler">
+      <h2>Öne Çıkan Özellikler</h2>
+      <p class="sec-sub">Saat, reklam ve kalabalık menülerden arındırılmış; yalnızca satranç ve görsel kalite odaklı deneyim.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">♚</div>
+          <h3>Klasik 3D Staunton Taşlar</h3>
+          <p>Blender ile modellenmiş ve Google Filament PBR motoruyla HDR stüdyo yansımaları, yumuşak gölgeler ve malzeme parlaklıklarıyla çizilmiştir.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⇄</div>
+          <h3>Karşılıklı (2 Kişi) Modları</h3>
+          <p><strong>Masaüstü Sabit</strong> (karşılıklı oturuş, üst panel 180° ters), <strong>Her Hamlede Dönüş</strong> ve <strong>Sabit Açı</strong> kamera seçenekleri.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">◎</div>
+          <h3>Dokun-Bırak &amp; Serbest Kamera</h3>
+          <p>Yanlış hamleyi sıfırlayan dokun-bırak kontrolü, serbest 3D döndürme/yakınlaştırma ve hızlı açı düğmeleri (<code>3/4</code>, <code>Üstten</code>, <code>Yan</code>).</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">✓</div>
+          <h3>Doğrulanmış FIDE Kuralları</h3>
+          <p>Rok, geçerken alma (yatay pin dahil), piyon terfi seçimi, şah/mat, pat, 50 hamle, üçlü tekrar ve yetersiz materyal <code>perft</code> testleriyle doğrulandı.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">✦</div>
+          <h3>Minimalist Yardımcılar</h3>
+          <p>Geçerli hamle noktaları ve alma halkaları, <strong>Geri Al</strong> (AI’a karşı 2 yarım hamle) ve tahta üzerinde 3D ok gösteren <strong>İpucu</strong>.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">♪</div>
+          <h3>Malzemeye Özel Ses &amp; Kayıt</h3>
+          <p>Ahşap tok, porselen/mermer tınısı, metal ve cam sesleri sentetik olarak üretilir. Yarım kalan oyun otomatik kaydedilir ve <strong>Devam Et</strong> ile sürer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="seviyeler">
+      <h2>Bilgisayara Karşı 5 Zorluk Seviyesi</h2>
+      <p class="sec-sub">Bitboard, alpha-beta, quiescence, transposition table, PeSTO değerlendirme ve açılış kitabı içeren saf Kotlin motoru.</p>
+      <div class="levels">
+        <article class="lvl">
+          <span class="lvl-num">1</span>
+          <h3>Başlangıç</h3>
+          <div class="elo">~600 Elo</div>
+          <p>Rahat ve öğretici</p>
+        </article>
+        <article class="lvl">
+          <span class="lvl-num">2</span>
+          <h3>Amatör</h3>
+          <div class="elo">~1000 Elo</div>
+          <p>Temel taktikler</p>
+        </article>
+        <article class="lvl">
+          <span class="lvl-num">3</span>
+          <h3>Orta</h3>
+          <div class="elo">~1400 Elo</div>
+          <p>Dengeli kulüp oyunu</p>
+        </article>
+        <article class="lvl">
+          <span class="lvl-num">4</span>
+          <h3>İleri</h3>
+          <div class="elo">~1750 Elo</div>
+          <p>Güçlü stratejik hesap</p>
+        </article>
+        <article class="lvl">
+          <span class="lvl-num">5</span>
+          <h3>Usta</h3>
+          <div class="elo">~2050 Elo</div>
+          <p>Tam güç derin analiz</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <h2>Görseller &amp; Tema Önizlemeleri</h2>
+      <p class="sec-sub">Büyütmek için herhangi bir görsele dokunun. Uygulamanın tablet ekran görüntüleri ve 3D model önizlemeleri.</p>
+      <div class="gallery">
+        <figure class="shot" role="button" tabindex="0" data-full="screenshots/themes-sheet.webp" data-caption="8 hazır premium tema seçici — Samsung tablet ekran görüntüsü">
+          <img src="screenshots/themes-sheet.webp" loading="lazy" alt="ŞAH MAT tema seçici ekranı — 8 hazır premium tema" width="1280" height="800">
+          <figcaption><span>8’li Tema Seçici Arayüzü</span><span class="tag">Tablet</span></figcaption>
+        </figure>
+        <figure class="shot" role="button" tabindex="0" data-full="screenshots/board-porcelain.webp" data-caption="Kraliyet Porseleni — Samsung tablet ekran görüntüsü">
+          <img src="screenshots/board-porcelain.webp" loading="lazy" alt="Kraliyet Porseleni 3D satranç tahtası tablet ekran görüntüsü" width="1280" height="800">
+          <figcaption><span>Kraliyet Porseleni</span><span class="tag">Tablet</span></figcaption>
+        </figure>
+        <figure class="shot wide" role="button" tabindex="0" data-full="screenshots/board-walnut.webp" data-caption="Ceviz &amp; Akçaağaç — Uygulama içi 3D model ve PBR doku önizlemesi">
+          <img src="screenshots/board-walnut.webp" loading="lazy" alt="Ceviz ve Akçaağaç 3D satranç tahtası önizlemesi" width="1280" height="800">
+          <figcaption><span>Ceviz &amp; Akçaağaç</span><span class="tag">3D Model</span></figcaption>
+        </figure>
+        <figure class="shot wide" role="button" tabindex="0" data-full="screenshots/staunton-lineup.webp" data-caption="Klasik Staunton taş serisi: Piyon, Kale, At, Fil, Vezir ve Şah">
+          <img src="screenshots/staunton-lineup.webp" loading="lazy" alt="Klasik Staunton 3D taş dizilimi: Piyon, Kale, At, Fil, Vezir ve Şah" width="1440" height="540">
+          <figcaption><span>Klasik Staunton 3D Taş Serisi (Piyon · Kale · At · Fil · Vezir · Şah)</span><span class="tag">Blender 3D</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="kurulum">
+      <h2>Android Tablete Kurulum</h2>
+      <p class="sec-sub">Doğrudan APK ile reklamsız ve hesapsız olarak dakikalar içinde kurulur.</p>
+      <div class="steps">
+        <article class="step">
+          <h3>APK Dosyasını İndirin</h3>
+          <p>Tabletinizin tarayıcısından yukarıdaki <strong>APK İndir</strong> düğmesine dokunarak <code>sah-mat.apk</code> dosyasını indirin.</p>
+        </article>
+        <article class="step">
+          <h3>Kurulum İznini Onaylayın</h3>
+          <p>İndirilen dosyayı açın. Android “Bilinmeyen uygulamaları yükle” izni isterse tarayıcınız için bir kez onay verin.</p>
+        </article>
+        <article class="step">
+          <h3>Yatay veya Dikey Oynayın</h3>
+          <p>Uygulama hem yatay hem dikey tablet ekranına otomatik uyum sağlar ve tamamen çevrimdışı çalışır.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="Teknik bilgiler">
+      <div class="tech-box">
+        <div><strong>Paket Adı:</strong> <code>com.sahmat.chess3d</code></div>
+        <div><strong>Sürüm:</strong> 1.0 (versionCode 1)</div>
+        <div><strong>Dosya Boyutu:</strong> 22.1 MB</div>
+        <div><strong>Uyumluluk:</strong> Android 8.0 – 16 (API 26–36)</div>
+        <div><strong>Mimari:</strong> arm64-v8a (OpenGL ES 3.2)</div>
+        <div><strong>3D Motor:</strong> Google Filament 1.75.1 PBR</div>
+        <div class="hash"><strong>SHA-256:</strong> 964c0e47a6fe437ffe58af2b17d09a14440c618fa9bd52c017fcb9e227feabce</div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 ÖMER LABS · Çevrimdışı 3D satranç uygulaması</p>
+    </footer>
+  </main>
+
+  <dialog id="lightbox" closedby="any" aria-label="Büyütülmüş görsel önizlemesi">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-footer">
+      <span id="lb-cap"></span>
+      <button type="button" class="lb-close" id="lb-close">Kapat</button>
+    </div>
+  </dialog>
+
+  <script>
+    const dlg = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-cap");
+    const lbClose = document.getElementById("lb-close");
+
+    function openShot(el) {
+      const img = el.querySelector("img");
+      lbImg.src = el.dataset.full;
+      lbImg.alt = img ? img.alt : "";
+      lbCap.textContent = el.dataset.caption || "";
+      dlg.showModal();
+    }
+
+    document.querySelectorAll("[data-full]").forEach((el) => {
+      el.addEventListener("click", () => openShot(el));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openShot(el);
+        }
+      });
+    });
+
+    lbClose.addEventListener("click", () => dlg.close());
+
+    // Fallback light-dismiss for browsers without <dialog closedby> support (e.g. Safari)
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      dlg.addEventListener("click", (event) => {
+        if (event.target !== dlg) return;
+        const rect = dlg.getBoundingClientRect();
+        const inside = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (!inside) dlg.close();
+      });
+    }
+  </script>
+</body>
+</html>
