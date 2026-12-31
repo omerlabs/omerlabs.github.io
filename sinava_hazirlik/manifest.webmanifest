@@ -1,0 +1,28 @@
+{
+  "name": "7. Sınıf Türkçe Yazılı Defteri",
+  "short_name": "Türkçe Yazılı",
+  "description": "7. Sınıf Türkçe 1. Dönem 2. Yazılı için kapsamlı konu kartları, 42 alıştırma, 4 tam yazılı provası, yazma atölyesi, flashcard ve karne.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7ef",
+  "theme_color": "#1e324a",
+  "orientation": "any",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

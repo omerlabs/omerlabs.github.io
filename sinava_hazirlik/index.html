@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('sh7-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>7. Sınıf Türkçe — 1. Dönem 2. Yazılıya Hazırlık | omerlabs</title>
+  <meta name="description" content="7. Sınıf Türkçe 1. Dönem 2. Yazılı (MEB 7 öğrenme çıktısı) için kapsamlı konu anlatımı, 42 interaktif alıştırma, 4 tam yazılı provası, yazma atölyesi, flashcard ve karne.">
+  <meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141821" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Türkçe Yazılı">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#/" aria-label="Ana sayfaya dön">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="3" y="4" width="30" height="28" rx="8" fill="currentColor" opacity="0.12"/>
+            <path d="M10 10.5c0-1.1.9-2 2-2h7.5a3.5 3.5 0 0 1 3.5 3.5v14.5H12a2 2 0 0 1-2-2v-14Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M23 26.5V12a3.5 3.5 0 0 1 3.5-3.5H26a1 1 0 0 1 1 1v15a2 2 0 0 1-2 2h-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M13.5 14h6M13.5 18h5M13.5 22h4" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Türkçe Yazılı Defteri</span>
+          <span class="brand-sub">7. Sınıf · 1. Dönem 2. Yazılı</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Ana menü">
+        <ul class="nav-list" id="desktop-nav">
+          <li><a href="#/" data-route="/">Ana Sayfa</a></li>
+          <li><a href="#/konular" data-route="/konular">Konular</a></li>
+          <li><a href="#/alistirmalar" data-route="/alistirmalar">Alıştırmalar</a></li>
+          <li><a href="#/denemeler" data-route="/denemeler">Denemeler</a></li>
+          <li><a href="#/yazma" data-route="/yazma">Yazma Atölyesi</a></li>
+          <li><a href="#/tekrar" data-route="/tekrar">Hızlı Tekrar</a></li>
+          <li><a href="#/karne" data-route="/karne">Karne</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="install-btn" hidden aria-label="Uygulamayı ana ekrana ekle" title="Uygulamayı yükle">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Görünüm temasını değiştir" title="Tema değiştir">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <noscript>
+      <div class="container noscript-box">
+        <h1>JavaScript gerekli</h1>
+        <p>Bu etkileşimli yazılıya hazırlık platformunun alıştırmaları, denemeleri ve karne özellikleri için tarayıcında JavaScript'in açık olması gerekiyor.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>omerlabs</strong> · Türkçe Yazılı Defteri
+        <p class="footer-note">
+          Bu platformdaki 1. prova, MEB Temel Eğitim Genel Müdürlüğü'nün <em>7. Sınıf Türkçe 1. Dönem 2. Yazılıya Hazırlanıyorum</em> çalışması kaynak alınarak hazırlanmıştır.
+          İçerik çalışma amaçlıdır; resmî sınav veya örnek soru niteliği taşımaz. Tüm ilerlemen yalnızca kendi cihazında saklanır.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://omerlabs.github.io" target="_blank" rel="noopener noreferrer">omerlabs.github.io ↗</a>
+        <a href="#/konular">Kazanım Özeti</a>
+        <a href="#/karne">Karne &amp; Yazdır</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobil alt gezinme çubuğu -->
+  <nav class="mobile-nav no-print" aria-label="Mobil gezinme">
+    <a href="#/" data-route="/">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+      <span>Ana</span>
+    </a>
+    <a href="#/konular" data-route="/konular">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+      <span>Konu</span>
+    </a>
+    <a href="#/alistirmalar" data-route="/alistirmalar">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Pratik</span>
+    </a>
+    <a href="#/denemeler" data-route="/denemeler">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+      <span>Deneme</span>
+    </a>
+    <a href="#/yazma" data-route="/yazma">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Yazma</span>
+    </a>
+    <a href="#/karne" data-route="/karne">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span>Karne</span>
+    </a>
+  </nav>
+
+  <!-- Bildirim balonu -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Onay penceresi -->
+  <dialog id="confirm-dialog" class="modal-dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="modal-card">
+      <h2 id="confirm-title">Emin misin?</h2>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary">Vazgeç</button>
+        <button type="submit" value="ok" class="btn btn-danger" id="confirm-ok">Onayla</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Çevrimdışı / güncelleme banner -->
+  <div id="offline-indicator" class="offline-pill no-print" role="status" hidden>Çevrimdışı çalışıyorsun — ilerlemen güvende</div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

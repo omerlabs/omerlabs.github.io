@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light !important;
+  --bg: #ffffff !important;
+  --bg-subtle: #f5f5f5 !important;
+  --surface: #ffffff !important;
+  --surface-raised: #ffffff !important;
+  --border: #cccccc !important;
+  --border-strong: #888888 !important;
+  --ink: #111111 !important;
+  --ink-soft: #333333 !important;
+  --ink-muted: #555555 !important;
+  --accent: #a63d2a !important;
+  --sage: #1f5c43 !important;
+  --indigo: #1f3c63 !important;
+}
+
+body {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #111111 !important;
+  font-size: 11pt;
+  line-height: 1.45;
+}
+
+.site-header,
+.mobile-nav,
+.site-footer,
+.no-print,
+.exam-sticky-bar,
+.toast,
+.offline-pill,
+.copy-wrap,
+.modal-dialog {
+  display: none !important;
+}
+
+.main-content {
+  padding: 0 !important;
+}
+
+.container {
+  inline-size: 100% !important;
+  max-inline-size: none !important;
+}
+
+.card,
+.passage-box,
+.rubric-box,
+.callout,
+.doc-preview {
+  box-shadow: none !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border-color: #bbbbbb !important;
+}
+
+.print-only {
+  display: block !important;
+}
+
+.print-header {
+  border-block-end: 2px solid #111;
+  padding-block-end: 0.6rem;
+  margin-block-end: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.print-header h1,
+.print-header .print-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 16pt;
+  margin: 0;
+}
+
+.print-answer-box {
+  border: 1px solid #999;
+  padding: 0.6rem 0.8rem;
+  min-block-size: 2.2cm;
+  white-space: pre-wrap;
+  margin-block: 0.35rem 0.6rem;
+}
+
+textarea {
+  border: 1px solid #999 !important;
+  min-block-size: 2.4cm !important;
+}
+
+a {
+  color: #111111 !important;
+  text-decoration: none !important;
+}
+
+details.study-detail {
+  break-inside: avoid;
+}
+details.study-detail > .detail-body {
+  display: block !important;
+}
+
+.page-break {
+  break-before: page;
+  page-break-before: always;
+}

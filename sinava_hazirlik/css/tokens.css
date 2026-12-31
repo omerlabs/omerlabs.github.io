@@ -1,0 +1,197 @@
+:root {
+  color-scheme: light dark;
+
+  /* Ham renk çiftleri — açık tema (Çalışma Defteri) */
+  --bg-light: #fbf7ef;
+  --bg-subtle-light: #f3ecde;
+  --surface-light: #fffdf8;
+  --surface-raised-light: #ffffff;
+  --border-light: #e2d8c5;
+  --border-strong-light: #c8bba3;
+  --ink-light: #1b2c43;
+  --ink-soft-light: #43556d;
+  --ink-muted-light: #647185;
+  --accent-light: #c54d37;
+  --accent-hover-light: #a63d2a;
+  --accent-soft-light: #faeae6;
+  --sage-light: #2e6e53;
+  --sage-soft-light: #e6f2ec;
+  --amber-light: #9e6714;
+  --amber-soft-light: #fbf1de;
+  --indigo-light: #29466e;
+  --indigo-soft-light: #e8eef6;
+  --danger-light: #b83232;
+  --danger-soft-light: #fceaea;
+  --rule-line-light: rgba(41, 70, 110, 0.08);
+  --shadow-sm-light: 0 1px 2px rgba(27, 44, 67, 0.05), 0 4px 14px rgba(27, 44, 67, 0.04);
+  --shadow-md-light: 0 8px 28px rgba(27, 44, 67, 0.08), 0 2px 6px rgba(27, 44, 67, 0.04);
+
+  /* Ham renk çiftleri — koyu tema (Gece Çalışma Masası) */
+  --bg-dark: #121722;
+  --bg-subtle-dark: #181e2c;
+  --surface-dark: #1d2434;
+  --surface-raised-dark: #232c40;
+  --border-dark: #2e384f;
+  --border-strong-dark: #43506d;
+  --ink-dark: #eef0f4;
+  --ink-soft-dark: #c4ccda;
+  --ink-muted-dark: #93a0b6;
+  --accent-dark: #ed826c;
+  --accent-hover-dark: #f49b88;
+  --accent-soft-dark: rgba(237, 130, 108, 0.16);
+  --sage-dark: #6ec49e;
+  --sage-soft-dark: rgba(110, 196, 158, 0.15);
+  --amber-dark: #e6b460;
+  --amber-soft-dark: rgba(230, 180, 96, 0.16);
+  --indigo-dark: #8fb4e8;
+  --indigo-soft-dark: rgba(143, 180, 232, 0.15);
+  --danger-dark: #f08080;
+  --danger-soft-dark: rgba(240, 128, 128, 0.16);
+  --rule-line-dark: rgba(143, 180, 232, 0.07);
+  --shadow-sm-dark: 0 1px 3px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.22);
+  --shadow-md-dark: 0 12px 32px rgba(0, 0, 0, 0.35);
+
+  /* Fallback: açık tema */
+  --bg: var(--bg-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --surface: var(--surface-light);
+  --surface-raised: var(--surface-raised-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --ink: var(--ink-light);
+  --ink-soft: var(--ink-soft-light);
+  --ink-muted: var(--ink-muted-light);
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-soft: var(--accent-soft-light);
+  --sage: var(--sage-light);
+  --sage-soft: var(--sage-soft-light);
+  --amber: var(--amber-light);
+  --amber-soft: var(--amber-soft-light);
+  --indigo: var(--indigo-light);
+  --indigo-soft: var(--indigo-soft-light);
+  --danger: var(--danger-light);
+  --danger-soft: var(--danger-soft-light);
+  --rule-line: var(--rule-line-light);
+  --shadow-sm: var(--shadow-sm-light);
+  --shadow-md: var(--shadow-md-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --surface: var(--surface-dark);
+    --surface-raised: var(--surface-raised-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --ink: var(--ink-dark);
+    --ink-soft: var(--ink-soft-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --sage: var(--sage-dark);
+    --sage-soft: var(--sage-soft-dark);
+    --amber: var(--amber-dark);
+    --amber-soft: var(--amber-soft-dark);
+    --indigo: var(--indigo-dark);
+    --indigo-soft: var(--indigo-soft-dark);
+    --danger: var(--danger-dark);
+    --danger-soft: var(--danger-soft-dark);
+    --rule-line: var(--rule-line-dark);
+    --shadow-sm: var(--shadow-sm-dark);
+    --shadow-md: var(--shadow-md-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-raised: light-dark(var(--surface-raised-light), var(--surface-raised-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --ink-soft: light-dark(var(--ink-soft-light), var(--ink-soft-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --sage: light-dark(var(--sage-light), var(--sage-dark));
+    --sage-soft: light-dark(var(--sage-soft-light), var(--sage-soft-dark));
+    --amber: light-dark(var(--amber-light), var(--amber-dark));
+    --amber-soft: light-dark(var(--amber-soft-light), var(--amber-soft-dark));
+    --indigo: light-dark(var(--indigo-light), var(--indigo-dark));
+    --indigo-soft: light-dark(var(--indigo-soft-light), var(--indigo-soft-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+    --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+    --shadow-sm: light-dark(var(--shadow-sm-light), var(--shadow-sm-dark));
+    --shadow-md: light-dark(var(--shadow-md-light), var(--shadow-md-dark));
+  }
+
+  /* Tipografi */
+  --font-serif: 'Lora', Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Boyutlandırma */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 999px;
+  --container-max: 1120px;
+  --header-h: 4.25rem;
+  --mobile-nav-h: 4.25rem;
+  --target-size: 24px;
+  --on-accent: #ffffff;
+  --on-sage: #ffffff;
+  --on-indigo: #ffffff;
+
+  /* Kazanım renkleri */
+  --o1: #29466e;
+  --o2: #2e6e53;
+  --o3: #9e6714;
+  --o4: #7a4c8c;
+  --o5: #c54d37;
+  --o6: #2a6f7f;
+  --o7: #4a5a2a;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+/* Meta etiketi üzerinden manuel tema geçersiz kılma */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --on-accent: #181418;
+  --on-sage: #0d1c16;
+  --on-indigo: #0d1726;
+  --o1: #8fb4e8;
+  --o2: #6ec49e;
+  --o3: #e6b460;
+  --o4: #c69ad8;
+  --o5: #ed826c;
+  --o6: #6fc2d2;
+  --o7: #a5c470;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) {
+    --on-accent: #181418;
+    --on-sage: #0d1c16;
+    --on-indigo: #0d1726;
+    --o1: #8fb4e8;
+    --o2: #6ec49e;
+    --o3: #e6b460;
+    --o4: #c69ad8;
+    --o5: #ed826c;
+    --o6: #6fc2d2;
+    --o7: #a5c470;
+  }
+}
