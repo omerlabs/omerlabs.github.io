@@ -392,7 +392,7 @@ export const EXAMS = [
         passageType: 'prose',
         passage: [
           'Türkiye Sağlıklı Şehirler Birliği ve İl Millî Eğitim Müdürlüğünün desteğiyle hayata geçirilen “Pedal Kenti” güvenli bisiklet yolu ağı, geçen yıl 140 bin öğrenci ve veli tarafından düzenli olarak kullanıldı.',
-          'Uygulamada yer alan akıllı harita özelliği, kullanıcıların eğimi az ve en güvenli rotaları anında görmesini sağlıyor. Ayrıca 10 Nisan tarihinde yeni mahalle bağlantıları da ulaşıma açıldı.',
+          'Trafikte beklemek hem zaman kaybettirir hem yorgunluk yaratır; oysa bisikletle ulaşım hem zaman kazandırır hem zindelik verir. Uygulamada yer alan akıllı harita özelliği ise kullanıcıların en güvenli rotaları anında görmesini sağlıyor. Ayrıca 10 Nisan tarihinde yeni mahalle bağlantıları da ulaşıma açıldı.',
           'Uzmanların denetiminde hazırlanan bu ağ, şehir içi ulaşımı daha sağlıklı ve çevre dostu hâle getirmeyi amaçlıyor.'
         ],
         parts: [
@@ -400,18 +400,17 @@ export const EXAMS = [
           { label: 'b)', text: 'Bu iki tekniğin birbiriyle ilişkisini ve metnin amacına katkısını açıklayınız.', placeholder: 'İki tekniğin birlikte oluşturduğu etkiyi yazınız...', rows: 4 }
         ],
         autoChecks: [
-          { label: 'Otorite', any: ['otorite'] },
-          { label: 'Toplumsal kanıt', any: ['toplumsal kanıt'] },
+          { label: 'Geçerli teknikler', any: ['otorite', 'toplumsal kanıt', 'karşıtlık', 'zıtlık'] },
           { label: 'Tuzak uyarısı', forbid: ['kıtlık', 'karşılıkta bulunma'], warn: 'Dikkat: “10 Nisan’da açıldı” kıtlık, “akıllı harita özelliği” karşılıkta bulunma DEĞİLDİR!' },
-          { label: 'Amaç ve etki', any: ['güven', 'merak', 'özendir', 'teşvik', 'tanıt'] }
+          { label: 'Amaç ve etki', any: ['güven', 'merak', 'özendir', 'teşvik', 'tanıt', 'cazip'] }
         ],
         rubric: [
-          { id: 'r1', text: 'Otorite tekniğini ve yetkili kurum ifadesini doğru yazdım.', pts: 4 },
-          { id: 'r2', text: 'Toplumsal kanıt tekniğini ve “140 bin öğrenci ve veli” ifadesini doğru yazdım.', pts: 4 },
-          { id: 'r3', text: 'Güven + merak ilişkisini açıkladım.', pts: 3 },
+          { id: 'r1', text: 'Metinde bulunan iki tekniği (otorite, toplumsal kanıt veya karşıtlık/zıtlık) doğru belirledim.', pts: 4 },
+          { id: 'r2', text: 'Her teknik için metindeki birebir ifadeyi alıntıladım.', pts: 4 },
+          { id: 'r3', text: 'Tekniklerin birbiriyle ilişkisini açıkladım.', pts: 3 },
           { id: 'r4', text: 'Metnin amacına (tanıtmak/bisiklet kullanımına özendirmek) katkısını belirttim.', pts: 3 }
         ],
-        modelAnswer: 'a)\n• Otorite: “Türkiye Sağlıklı Şehirler Birliği ve İl Millî Eğitim Müdürlüğünün desteğiyle...”\n• Toplumsal kanıt: “...geçen yıl 140 bin öğrenci ve veli tarafından düzenli olarak kullanıldı.”\n\nb) Otorite tekniği projenin güvenilir ve denetimli olduğunu gösterirken toplumsal kanıt çok sayıda insanın bu yolu tercih ettiğini ortaya koyarak merak ve katılma isteği uyandırır. Güven ve merak birbirini tamamlayarak okuru bisiklet yollarını kullanmaya özendirir.'
+        modelAnswer: 'a) (Aşağıdakilerden herhangi ikisi kabul edilir)\n• Otorite: “Türkiye Sağlıklı Şehirler Birliği ve İl Millî Eğitim Müdürlüğünün desteğiyle...”\n• Toplumsal kanıt: “...geçen yıl 140 bin öğrenci ve veli tarafından düzenli olarak kullanıldı.”\n• Karşıtlık (Zıtlık): “Trafikte beklemek hem zaman kaybettirir hem yorgunluk yaratır; oysa bisikletle ulaşım hem zaman kazandırır hem zindelik verir.”\n\nb) Otorite tekniği projenin güvenilir ve denetimli olduğunu gösterirken toplumsal kanıt yaygınlığı ortaya koyarak merak uyandırır; karşıtlık ise bisikleti trafikte beklemeye göre çok daha cazip hâle getirir. Teknikler birbirini tamamlayarak okuru bisiklet yollarını kullanmaya özendirir.'
       },
       {
         id: 'ozgun-2-q7',
@@ -604,7 +603,7 @@ export const EXAMS = [
         passageType: 'prose',
         passage: [
           'TÜBİTAK ve Üniversitelerarası Bilim Kurulunun danışmanlığında düzenlenen “Genç Bilim Şenliği”, geçen yıl 68 ilden 215 bin öğrenciyi bir araya getirdi.',
-          'Şenliğe katılan her okula, deneylerde kullanılmak üzere ücretsiz bir başlangıç gözlem seti hediye edilerek öğrencilerin bilimsel merakının desteklenmesi hedefleniyor.',
+          'Siz değerli gençlerimizin merakına ve emeğine gerçekten inandığımız için bu programı özenle hazırladık. Şenliğe katılan her okula, deneylerde kullanılmak üzere ücretsiz bir başlangıç gözlem seti hediye edilerek bilimsel merakın desteklenmesi hedefleniyor.',
           'Bu yılki atölyelerde son 40 takım kontenjanı kalmıştır; başvurular 15 Mayıs saat 17.00’de sona erecektir.'
         ],
         parts: [
@@ -612,17 +611,17 @@ export const EXAMS = [
           { label: 'b)', text: 'Seçtiğiniz iki tekniğin birbiriyle ilişkisini ve metnin amacına katkısını açıklayınız.', placeholder: 'Tekniklerin birbirini nasıl tamamladığını yazınız...', rows: 4 }
         ],
         autoChecks: [
-          { label: 'Geçerli teknikler', any: ['otorite', 'toplumsal kanıt', 'kıtlık', 'azlık', 'karşılıkta bulunma'] },
-          { label: 'Amaç ve etki', any: ['güven', 'merak', 'acele', 'katıl', 'özendir', 'teşvik', 'bilim'] }
+          { label: 'Geçerli teknikler', any: ['otorite', 'toplumsal kanıt', 'kıtlık', 'azlık', 'karşılıkta bulunma', 'sevgi', 'hoşlanma'] },
+          { label: 'Amaç ve etki', any: ['güven', 'merak', 'acele', 'katıl', 'özendir', 'teşvik', 'bilim', 'bağ'] }
         ],
         rubric: [
-          { id: 'r1', text: 'Metinde gerçekten yer alan iki tekniği doğru belirledim (bu metinde dört tekniğin hepsi var!).', pts: 4 },
+          { id: 'r1', text: 'Metinde yer alan iki tekniği (otorite, toplumsal kanıt, sevgi, karşılıkta bulunma veya kıtlık) doğru belirledim.', pts: 4 },
           { id: 'r2', text: 'Her teknik için metindeki birebir ifadeyi alıntıladım.', pts: 4 },
           { id: 'r3', text: 'İki tekniğin birbirini nasıl tamamladığını açıkladım.', pts: 3 },
           { id: 'r4', text: 'Metnin amacına (şenliği tanıtmak ve katılımı artırmak) katkısını yazdım.', pts: 3 }
         ],
-        modelAnswer: 'a) (Aşağıdakilerden herhangi ikisi doğru kabul edilir)\n• Otorite: “TÜBİTAK ve Üniversitelerarası Bilim Kurulunun danışmanlığında...”\n• Toplumsal kanıt: “...geçen yıl 68 ilden 215 bin öğrenciyi bir araya getirdi.”\n• Karşılıkta bulunma: “...ücretsiz bir başlangıç gözlem seti hediye edilerek...” (Gerçek bir hediye/jest!)\n• Kıtlık (azlık): “...son 40 takım kontenjanı kalmıştır; başvurular 15 Mayıs saat 17.00’de sona erecektir.” (Gerçek bir sınırlama!)\n\nb) Örneğin otorite ve kıtlık birlikte kullanıldığında otorite etkinliğin güvenilirliğini kanıtlar, kıtlık ise kontenjan bitmeden harekete geçme duygusu oluşturur. Böylece okurun şenliğe başvurma isteği artar.',
-        notes: 'Farkı gör: Bu metinde hem gerçek bir “hediye” (karşılıkta bulunma) hem de gerçek bir “son kontenjan ve son tarih” (kıtlık) örneği vardır.'
+        modelAnswer: 'a) (Aşağıdakilerden herhangi ikisi doğru kabul edilir)\n• Otorite: “TÜBİTAK ve Üniversitelerarası Bilim Kurulunun danışmanlığında...”\n• Toplumsal kanıt: “...geçen yıl 68 ilden 215 bin öğrenciyi bir araya getirdi.”\n• Sevgi (hoşlanma): “Siz değerli gençlerimizin merakına ve emeğine gerçekten inandığımız için...”\n• Karşılıkta bulunma: “...ücretsiz bir başlangıç gözlem seti hediye edilerek...” (Gerçek bir hediye/jest!)\n• Kıtlık (azlık): “...son 40 takım kontenjanı kalmıştır; başvurular 15 Mayıs saat 17.00’de sona erecektir.” (Gerçek bir sınırlama!)\n\nb) Örneğin sevgi (hoşlanma) okurla duygusal bağ kurarken otorite etkinliğin güvenilirliğini kanıtlar; kıtlık ise kontenjan bitmeden harekete geçme duygusu oluşturur. Böylece okurun şenliğe başvurma isteği artar.',
+        notes: 'Farkı gör: Bu metinde hem gerçek bir “hediye” (karşılıkta bulunma), hem “son kontenjan ve son tarih” (kıtlık) hem de “değerli gençlerimize inandığımız için” (sevgi/hoşlanma) örneği vardır.'
       },
       {
         id: 'ozgun-3-q7',
@@ -814,7 +813,8 @@ export const EXAMS = [
         illus: 'books',
         passageType: 'prose',
         passage: [
-          'Kültür ve Turizm Bakanlığı onaylı “Kitap Kumbarası” kampanyası, altı ay içinde 92 bin okura ulaştı ve köy okullarına 180 bin kitap ulaştırıldı.',
+          'Kültür ve Turizm Bakanlığı onaylı “Kitap Kumbarası” kampanyası, altı ay içinde 92 bin okura ulaştı ve köy okullarına 180 bin kitap gönderildi.',
+          'Geçen dönem kitap paylaşımına destek sözü veren okurlarımızı aynı dayanışma çizgisinde buluşmaya bekliyoruz. Gelin siz de uzun saatler yerine haftada yalnızca bir gününüzün on dakikasını ayırın; biz de kalan düzenleme işini üstlenelim.',
           'Kampanyaya bağış yapan her öğrenciye, okuma kulübünün dijital dergisine üç aylık ücretsiz üyelik armağan ediliyor. Ayrıca bu dönem yalnızca son 12 okulun kitaplığı tamamlanmak üzere olduğundan destek başvuruları cuma günü kapanıyor.'
         ],
         parts: [
@@ -822,16 +822,16 @@ export const EXAMS = [
           { label: 'b)', text: 'Bu tekniklerin birbiriyle ilişkisini ve metnin amacına katkısını açıklayınız.', placeholder: 'Tekniklerin birbirini tamamlama biçimini ve metnin amacını yazınız...', rows: 4 }
         ],
         autoChecks: [
-          { label: 'Geçerli teknikler', any: ['otorite', 'toplumsal kanıt', 'karşılıkta bulunma', 'kıtlık', 'azlık'] },
-          { label: 'Amaç ve etki', any: ['güven', 'merak', 'katıl', 'bağış', 'acele', 'destek', 'özendir'] }
+          { label: 'Geçerli teknikler', any: ['otorite', 'toplumsal kanıt', 'karşılıkta bulunma', 'kıtlık', 'azlık', 'tutarlılık', 'uzlaşma'] },
+          { label: 'Amaç ve etki', any: ['güven', 'merak', 'katıl', 'bağış', 'acele', 'destek', 'özendir', 'ortak'] }
         ],
         rubric: [
-          { id: 'r1', text: 'Metinde bulunan iki tekniği doğru seçtim.', pts: 4 },
+          { id: 'r1', text: 'Metinde bulunan iki tekniği (otorite, toplumsal kanıt, tutarlılık, uzlaşma, karşılıkta bulunma veya kıtlık) doğru seçtim.', pts: 4 },
           { id: 'r2', text: 'İlgili alıntıları metinden birebir yazdım.', pts: 4 },
           { id: 'r3', text: 'Tekniklerin birbiriyle ilişkisini açıkladım.', pts: 3 },
           { id: 'r4', text: 'Metnin amacına (bağışa/katılıma özendirmek) katkısını yazdım.', pts: 3 }
         ],
-        modelAnswer: 'a) (Herhangi ikisi kabul edilir)\n• Otorite: “Kültür ve Turizm Bakanlığı onaylı...”\n• Toplumsal kanıt: “...92 bin okura ulaştı ve köy okullarına 180 bin kitap ulaştırıldı.”\n• Karşılıkta bulunma: “...üç aylık ücretsiz üyelik armağan ediliyor.”\n• Kıtlık (azlık): “...yalnızca son 12 okulun kitaplığı... başvurular cuma günü kapanıyor.”\n\nb) Toplumsal kanıt ve otorite kampanyaya duyulan güveni ve ilgiyi artırırken karşılıkta bulunma ve kıtlık okuru hemen destek vermeye yönlendirir. Böylece metin okuru kampanyaya katılmaya özendirme amacına ulaşır.'
+        modelAnswer: 'a) (Herhangi ikisi kabul edilir)\n• Otorite: “Kültür ve Turizm Bakanlığı onaylı...”\n• Toplumsal kanıt: “...92 bin okura ulaştı ve köy okullarına 180 bin kitap gönderildi.”\n• Tutarlılık: “Geçen dönem kitap paylaşımına destek sözü veren okurlarımızı aynı dayanışma çizgisinde buluşmaya bekliyoruz.”\n• Uzlaşma: “...haftada yalnızca bir gününüzün on dakikasını ayırın; biz de kalan düzenleme işini üstlenelim.”\n• Karşılıkta bulunma: “...üç aylık ücretsiz üyelik armağan ediliyor.”\n• Kıtlık (azlık): “...yalnızca son 12 okulun kitaplığı... başvurular cuma günü kapanıyor.”\n\nb) Toplumsal kanıt ve otorite kampanyaya duyulan güveni ve ilgiyi artırır; tutarlılık önceki sözü hatırlatır, uzlaşma ortak bir kolaylık sunar, karşılıkta bulunma ve kıtlık ise okuru hemen destek vermeye yönlendirir. Böylece metin okuru kampanyaya katılmaya özendirme amacına ulaşır.'
       },
       {
         id: 'ozgun-4-q7',

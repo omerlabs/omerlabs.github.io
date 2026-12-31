@@ -478,22 +478,38 @@ export const PRACTICES = [
     explanation: 'Anlatıma katkı yazılırken sanatın okurun hayal gücünde, duygusunda ve görsel çağrışımında yarattığı somut etki belirtilmelidir.'
   },
 
-  // ================= O6: T.O.7.20 İkna Etme Teknikleri =================
+  // ================= O6: T.O.7.20 İkna Etme Teknikleri (8 Başlık) =================
   {
     id: 'o6-1',
     outcomeId: 'o6',
     type: 'matching',
-    title: 'İfade ↔ İkna Tekniği Eşleştirme',
+    title: 'İfade ↔ İkna Tekniği (Set 1 / 4)',
     difficulty: 'Kolay',
-    prompt: 'Her ifadeyi ait olduğu ikna etme tekniğiyle eşleştir.',
-    options: ['Toplumsal kanıt', 'Otorite', 'Karşılıkta bulunma', 'Kıtlık (azlık)'],
+    prompt: 'Her ifadeyi ilk 4 ikna etme tekniğinden uygun olanıyla eşleştir.',
+    options: ['Karşılıkta bulunma', 'Tutarlılık', 'Toplumsal kanıt', 'Sevgi (hoşlanma)'],
     items: [
-      { text: '“Geçen ay 320 bin öğrenci bu uygulamada deneme çözdü.”', answer: 'Toplumsal kanıt' },
-      { text: '“Sağlık Bakanlığının onayladığı program kapsamında hazırlanmıştır.”', answer: 'Otorite' },
-      { text: '“Kayıt olan herkese ilk ay tamamen ücretsiz kitap hediye ediyoruz.”', answer: 'Karşılıkta bulunma' },
-      { text: '“Son 15 kontenjan! Başvurular bu akşam sona eriyor.”', answer: 'Kıtlık (azlık)' }
+      { text: '“Geçen yıl ücretsiz kitap ayracı vermiştik; bu yıl kulübümüze katıl.”', answer: 'Karşılıkta bulunma' },
+      { text: '“Geçen hafta verdiğin sözü bu hafta da tutmalısın.”', answer: 'Tutarlılık' },
+      { text: '“Sınıftaki arkadaşların neredeyse hepsi bu sınava katıldı.”', answer: 'Toplumsal kanıt' },
+      { text: '“Size gerçekten değer verdiğim için bu öneriyi paylaşıyorum.”', answer: 'Sevgi (hoşlanma)' }
     ],
-    explanation: 'Dört temel ikna tekniğini belirgin anahtar sinyalleriyle ayırt etmek yazılıda büyük hız kazandırır.'
+    explanation: 'Hediye/iyilik hatırlatma → Karşılıkta bulunma; önceki söz/ilke → Tutarlılık; çoğunluk/akran etkisi → Toplumsal kanıt; samimiyet/değer verme → Sevgi (hoşlanma).'
+  },
+  {
+    id: 'o6-7',
+    outcomeId: 'o6',
+    type: 'matching',
+    title: 'İfade ↔ İkna Tekniği (Set 2 / 4)',
+    difficulty: 'Kolay',
+    prompt: 'Her ifadeyi kalan 4 ikna etme tekniğinden uygun olanıyla eşleştir.',
+    options: ['Otorite', 'Kıtlık (azlık)', 'Karşıtlık (zıtlık)', 'Uzlaşma'],
+    items: [
+      { text: '“Uzman eğitimcilerin yıllara dayanan gözlemleri bu yöntemi öne çıkarıyor.”', answer: 'Otorite' },
+      { text: '“Atölye için yalnızca beş boş yer kaldı.”', answer: 'Kıtlık (azlık)' },
+      { text: '“Ödevi ertelemek stresi artırır; erken bitirmek ise hafta sonunu kurtarır.”', answer: 'Karşıtlık (zıtlık)' },
+      { text: '“Önce kırk dakika test çözelim, ardından yirmi dakika mola verelim.”', answer: 'Uzlaşma' }
+    ],
+    explanation: 'Uzman/unvan/kaynak → Otorite; sınırlı yer/zaman → Kıtlık (azlık); iki zıt durumu kıyaslama → Karşıtlık (zıtlık); ortak noktada buluşma → Uzlaşma.'
   },
   {
     id: 'o6-2',
@@ -569,6 +585,39 @@ export const PRACTICES = [
     ],
     correctIndices: [2],
     explanation: 'Açılış tarihi kıtlık değildir ama “son 8 koltuk kaldı; başvurular pazar gecesi kapanıyor” gerçek bir kıtlık/süre sınırıdır.'
+  },
+  {
+    id: 'o6-8',
+    outcomeId: 'o6',
+    type: 'mcq',
+    title: 'Karşıtlık mı, Uzlaşma mı, Tutarlılık mı?',
+    difficulty: 'Orta',
+    passage: '“Sabahları geç kalkmak tüm günü koşturmayla geçirmenize yol açar; oysa yarım saat erken kalkmak size sakin bir başlangıç kazandırır.”',
+    prompt: 'Bu cümlede hangi ikna etme tekniği kullanılmıştır?',
+    options: [
+      'Karşıtlık (Zıtlık)',
+      'Uzlaşma',
+      'Tutarlılık',
+      'Sevgi (Hoşlanma)'
+    ],
+    correctIndex: 0,
+    explanation: 'İki zıt durum (geç kalkmak ↔ erken kalkmak) yan yana konularak istenen seçenek daha cazip gösterilmiştir.'
+  },
+  {
+    id: 'o6-9',
+    outcomeId: 'o6',
+    type: 'mcq',
+    title: 'Uzlaşma Cümlesini Yakala',
+    difficulty: 'Orta',
+    prompt: 'Aşağıdaki cümlelerden hangisi “uzlaşma” ikna etme tekniğine örnektir?',
+    options: [
+      'Önce kırk dakika test çözelim, ardından yirmi dakika mola verelim.',
+      'Geçen hafta verdiğin sözü bu hafta da tutmalısın.',
+      'Atölye için yalnızca beş boş yer kaldı.',
+      'Size gerçekten değer verdiğim için bu öneriyi paylaşıyorum.'
+    ],
+    correctIndex: 0,
+    explanation: 'İki tarafın da beklentilerini (çalışma ve dinlenme) kısmen karşılayan ortak bir noktada buluşulduğu için uzlaşmadır.'
   },
 
   // ================= O7: T.Y.7.1 Yazma Süreci =================

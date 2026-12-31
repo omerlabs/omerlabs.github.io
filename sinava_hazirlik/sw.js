@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'turkce-yazili-v1';
+const CACHE_VERSION = 'turkce-yazili-v2';
 
 const APP_ASSETS = [
   './',

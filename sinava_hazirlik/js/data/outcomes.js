@@ -297,37 +297,61 @@ export const OUTCOMES = [
     points: 14,
     colorVar: 'var(--o6)',
     illus: 'dilim',
-    summary: 'Tanıtıcı veya yönlendirici metinler, okurun güvenini kazanıp harekete geçmesini sağlamak için belirli ikna etme teknikleri kullanır.',
+    summary: 'Tanıtıcı veya yönlendirici metinler, okurun güvenini kazanıp harekete geçmesini sağlamak için 8 temel ikna etme tekniğinden yararlanır.',
     concepts: [
       {
-        name: 'Toplumsal Kanıt',
-        clue: 'İnsanların çoğunluğun yaptığına uyma eğiliminden yararlanır. Yüksek kullanıcı sayısı, yaygın kullanım, popülerlik verilir.',
-        example: '“453 bin 222 kullanıcıya ulaşan platformda, 9 milyon 909 bin 174 işlem gerçekleştirildi.”'
+        name: '1. Karşılıkta Bulunma',
+        clue: 'Bir iyilik, hediye ya da emek sunarak karşı taraftan benzer bir davranış bekleme.',
+        example: '“Geçen yıl ücretsiz kitap ayracı vermiştik; bu yıl kulübümüze katıl.”'
       },
       {
-        name: 'Otorite (Yetkili Kurum / Uzman)',
-        clue: 'Devlet kurumu, bakanlık, üniversite, bilim insanı veya saygın bir uzmanın adı kullanılarak güven oluşturulur.',
-        example: '“Millî Eğitim Bakanlığının ‘Eğitimde Yapay Zekâ Politika Belgesi’ kapsamında...”'
+        name: '2. Tutarlılık',
+        clue: 'Kişinin daha önce verdiği sözleri, yaptığı seçimleri ya da benimsediği ilkeleri hatırlatarak aynı çizgide kalmasını isteme.',
+        example: '“Geçen hafta verdiğin sözü bu hafta da tutmalısın.”'
       },
       {
-        name: 'Karşılıkta Bulunma',
-        clue: 'Okura önce karşılık beklenir biçimde bir iyilik, hediye ya da ücretsiz ayrıcalık sunulur ki okur kendini minnet borçlu hissetsin.',
-        example: '“İlk dersi tamamen ücretsiz deneyimleyin, memnunsanız kayıt olun.” (Ürünün sıradan özelliği buna dahil değil!)'
+        name: '3. Toplumsal Kanıt',
+        clue: 'Çoğunluğun veya akranların ne yaptığını göstererek “sen de onlara uy” mesajı verme.',
+        example: '“Sınıftaki arkadaşların neredeyse hepsi bu sınava katıldı.”'
       },
       {
-        name: 'Kıtlık (Azlık)',
-        clue: 'Bir fırsatın süresinin biteceği ya da sayısının sınırlı olduğu vurgulanarak acele ettirilir.',
-        example: '“Yalnızca son 25 kontenjan kaldı; kayıtlar bu cuma sona eriyor!”'
+        name: '4. Sevgi (Hoşlanma)',
+        clue: 'Samimiyet, iltifat ve duygusal bağ kurarak mesajı daha kolay kabul ettirme.',
+        example: '“Size gerçekten değer verdiğim için bu öneriyi paylaşıyorum.”'
+      },
+      {
+        name: '5. Otorite',
+        clue: 'Uzmanlık, unvan, deneyim veya güvenilir kaynaklara dayanma.',
+        example: '“Uzman eğitimcilerin yıllara dayanan gözlemleri bu yöntemi öne çıkarıyor.”'
+      },
+      {
+        name: '6. Kıtlık (Azlık)',
+        clue: 'Zamanın, kontenjanın veya ürünün sınırlı olduğunu vurgulayarak hızlı karar aldırma.',
+        example: '“Atölye için yalnızca beş boş yer kaldı.”'
+      },
+      {
+        name: '7. Karşıtlık (Zıtlık)',
+        clue: 'İki durumu yan yana koyup istenen seçeneği daha cazip gösterme.',
+        example: '“Ödevi ertelemek stresi artırır; erken bitirmek ise hafta sonunu kurtarır.”'
+      },
+      {
+        name: '8. Uzlaşma',
+        clue: 'İki tarafın da beklentilerini kısmen karşılayan ortak bir noktada buluşma.',
+        example: '“Önce kırk dakika test çözelim, ardından yirmi dakika mola verelim.”'
       }
     ],
     traps: [
       {
         title: 'MEB Uyarısı: “Kişiselleştirilmiş geri bildirim” karşılıkta bulunma DEĞİLDİR!',
-        detail: 'Platformun işlevini/özelliğini anlatmak bir iyilik ya da karşılık beklentisi değildir. Karşılıkta bulunma için hediye/ikram/karşılık beklenen bir jest olmalıdır.'
+        detail: 'Platformun işlevini/özelliğini anlatmak bir iyilik ya da karşılık beklentisi değildir. Karşılıkta bulunma için hediye, emek veya karşılık beklenen bir jest olmalıdır.'
       },
       {
         title: 'MEB Uyarısı: “16 Haziran’da erişime açıldı” kıtlık (azlık) DEĞİLDİR!',
-        detail: 'Açılış tarihi bir süre sınırı ya da kontenjan azlığı bildirmez. Kıtlık için “son gün”, “sınırlı sayıda”, “bitmeden” gibi bir kısıt gerekir.'
+        detail: 'Açılış tarihi bir süre sınırı ya da kontenjan azlığı bildirmez. Kıtlık için “son gün”, “yalnızca beş boş yer kaldı”, “bitmeden” gibi bir kısıt gerekir.'
+      },
+      {
+        title: 'Karşıtlık ile Uzlaşma’yı karıştırma!',
+        detail: 'Karşıtlık iki zıt durumu kıyaslayıp birini üstün/cazip gösterir (“ertelemek stres artırır, erken bitirmek rahatlatır”). Uzlaşma ise iki tarafı orta noktada buluşturur (“40 dk test, 20 dk mola”).'
       },
       {
         title: '“b” sorusunda üçlü bağ kur',
@@ -335,12 +359,12 @@ export const OUTCOMES = [
       }
     ],
     strategy: [
-      'Metindeki sayıları, kurum/kişi adlarını, süre sınırlarını ve hediye/ayrıcalık ifadelerini ayrı ayrı işaretle.',
+      '8 tekniğin ipuçlarını tek tek tara: hediye/iyilik (karşılık), eski söz/ilke (tutarlılık), çoğunluk/sayı (toplumsal kanıt), değer/samimiyet (sevgi), kurum/uzman (otorite), süre/kontenjan sınırı (kıtlık), iki zıt seçenek (karşıtlık), orta yol (uzlaşma).',
       'Tarihlerle son tarihleri, ürün özellikleriyle hediyeleri birbirinden ayır.',
       'Tabloda tekniğin adını ve metindeki birebir alıntıyı eşleştir; “b” sorusunda tekniklerin birlikte okura etkisini yaz.'
     ],
     checklist: [
-      'Metinde gerçekten bulunan iki ikna etme tekniğini belirledim.',
+      'Metinde gerçekten bulunan iki ikna etme tekniğini 8 başlıktan doğru seçtim.',
       'Her teknik için metindeki birebir ifadeyi alıntıladım.',
       'Açılış tarihini kıtlık, ürün özelliğini karşılıkta bulunma sanmadım.',
       'İki tekniğin birbirini nasıl tamamladığını ve metnin amacına katkısını açıkladım.'
